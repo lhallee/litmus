@@ -9,7 +9,7 @@ other host. Every link is relative, so the folder serves under `/litmus/` or at 
 | `index.html` | Home: the one-line description, the two primary actions, a screenshot, the short film, four points, what a reading tells you, the three ways and where the text goes, and a results teaser |
 | `use.html` | The in-browser app (`app/`) in a frame under the site's navigation |
 | `download.html` | The Windows download and its size, the first run, how to check a download (collapsed), why download (speed, quick check), other platforms, the command line |
-| `how.html` | How a reading is made, plain first, each step with a "More detail" layer, and what it cannot tell. Each diagram is drawn twice: a wide `svg.wide` and a stacked `svg.narrow` shown under 48rem; the shared arrow marker and strip gradient sit in one `svg.svg-defs` at the top |
+| `how.html` | How a reading is made, plain first, each step with a "More detail" layer, and what it cannot tell. Each diagram is drawn twice: a wide `svg.wide` and a stacked `svg.narrow` shown under 48rem; the shared arrow markers and gradients sit in one `svg.svg-defs` at the top, and an origin has a shape as well as a hue (human a circle, mixed a diamond, AI a square) |
 | `reading.html` | Reading a result: verdicts, the strip, the chance of AI and its range, the heat map, our recommendations |
 | `benchmarks.html` | Results, drawn from `assets/results.json` and `assets/figures/` |
 | `privacy.html`, `license.html` | Where the text goes in each of the three ways, how to check it, the contribute site's terms in short; the license |

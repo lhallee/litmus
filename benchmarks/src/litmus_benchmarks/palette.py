@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from matplotlib.colors import LinearSegmentedColormap, to_rgb
+from matplotlib.colors import LinearSegmentedColormap, to_hex, to_rgb
 
 
 ORIGIN_ORDER = ("human", "mixed", "ai")
@@ -28,16 +28,21 @@ DETECTOR_COLORS = {"litmus": "#009E73", "predecessor": "#3A3A3A", "commercial": 
 DETECTOR_MARKERS = {"litmus": "*", "predecessor": "P", "commercial": "^", "open": "o"}
 METRIC_SCALE = "cividis"
 LINE_WIDTH = 1.2
+WHISKER_WIDTH = 1.0
+EDGE_WIDTH = 0.45
+GRID_WIDTH = 0.4
+SPINE_WIDTH = 0.7
 FONT_SIZE = 8
 
 # The site's two looks (site/style.css): ink and rules from its tokens, Litmus's accent and the neutral detector grays
 # chosen per ground so each keeps contrast, and the origin hues of the site's litmus scale. Figures are drawn on a
-# transparent ground, so the page's own background shows through.
+# transparent ground, so the page's own background shows through. `ground` is the surface of the site's figure frame,
+# drawn only as the thin edge that parts overlapping markers and as the color a faded marker fades toward.
 THEMES = {
-    "light": {"ink": "#1E1B22", "soft": "#4F4A55", "rule": "#D6CDBE", "litmus": "#00845F", "predecessor": "#3F3A45",
+    "light": {"ground": "#FBF8F2", "ink": "#1E1B22", "soft": "#4F4A55", "rule": "#D6CDBE", "litmus": "#00845F", "predecessor": "#3F3A45",
               "commercial": "#6E675E", "open": "#8C857B", "estimated": "#B5AEA3",
               "human": "#2F6FDB", "mixed": "#8E5BC9", "ai": "#D9483B"},
-    "dark": {"ink": "#EEE8DC", "soft": "#B9B2A8", "rule": "#3A3540", "litmus": "#3DD6A3", "predecessor": "#E2DBCF",
+    "dark": {"ground": "#201D25", "ink": "#EEE8DC", "soft": "#B9B2A8", "rule": "#3A3540", "litmus": "#3DD6A3", "predecessor": "#E2DBCF",
              "commercial": "#B0A99E", "open": "#948D83", "estimated": "#6C6672",
              "human": "#5B8FE6", "mixed": "#A27AD6", "ai": "#E2675A"},
 }
@@ -65,6 +70,11 @@ def detector_role(detector: str, kind: str) -> str:
     if kind not in ("commercial", "open"):
         raise ValueError(f"detector {detector!r} has kind {kind!r}, expected commercial or open")
     return kind
+
+
+def blend(color: str, ground: str, share: float) -> str:
+    """`share` of a color over a ground as one opaque color, so a faded marker hides what lies beneath it."""
+    return to_hex(share * np.array(to_rgb(color)) + (1.0 - share) * np.array(to_rgb(ground)))
 
 
 def lightness(color: str) -> float:

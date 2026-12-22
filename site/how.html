@@ -35,61 +35,278 @@
     <p class="lead">Litmus asks which known texts your text resembles. A small model reads the text and compares it with a bank of texts whose origin is known, and calibration then checks how unusual that comparison would be for each origin. Whatever it cannot rule out, it tells you.</p>
     <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
       <defs>
-        <marker id="ar1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="d-soft"/></marker>
+        <marker id="ar1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M1.5 1.2 L8.5 5 L1.5 8.8 L3.4 5 z" class="d-soft"/></marker>
+        <marker id="ar0" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M8.5 1.2 L1.5 5 L8.5 8.8 L6.6 5 z" class="d-soft"/></marker>
         <linearGradient id="g-strip1" x1="0" x2="1" y1="0" y2="0"><stop offset="0" style="stop-color: var(--human)"/><stop offset="0.5" style="stop-color: var(--mixed)"/><stop offset="1" style="stop-color: var(--ai)"/></linearGradient>
+        <linearGradient id="g-curve1" x1="0" x2="0" y1="0" y2="1"><stop offset="0" style="stop-color: var(--human); stop-opacity: 0.5"/><stop offset="1" style="stop-color: var(--human); stop-opacity: 0.08"/></linearGradient>
+        <linearGradient id="g-tower1" x1="0" x2="1" y1="0" y2="1"><stop offset="0" style="stop-color: var(--raise)"/><stop offset="1" style="stop-color: var(--field)"/></linearGradient>
       </defs>
     </svg>
     <figure class="diagram">
-      <div class="frame"><svg class="wide" viewBox="0 0 900 190" role="img" aria-labelledby="d-overview">
-        <title id="d-overview">Your text goes to a small model on your device, which compares it with a reference bank of human, AI, and mixed texts; calibration turns the comparison into how sure the reading is, and the reading is drawn on the strip.</title>
-        <rect x="10" y="20" width="150" height="150" rx="16" class="d-box"/>
-        <text x="85" y="50" text-anchor="middle" class="d-ink t-head">Your text</text>
-        <rect x="32" y="72" width="106" height="8" rx="4" class="d-soft" opacity="0.5"/>
-        <rect x="32" y="92" width="92" height="8" rx="4" class="d-soft" opacity="0.5"/>
-        <rect x="32" y="112" width="104" height="8" rx="4" class="d-soft" opacity="0.5"/>
-        <rect x="32" y="132" width="70" height="8" rx="4" class="d-soft" opacity="0.5"/>
-        <line x1="164" y1="95" x2="186" y2="95" class="d-line" marker-end="url(#ar1)"/>
-
-        <rect x="190" y="20" width="150" height="150" rx="16" class="d-strong"/>
-        <text x="265" y="50" text-anchor="middle" class="d-ink t-head">Small model</text>
-        <text x="265" y="70" text-anchor="middle" class="d-soft t-small">on your device</text>
-        <g class="t-mono" text-anchor="middle">
-          <rect x="217" y="88" width="28" height="24" rx="6" class="d-box"/><text x="231" y="105" class="d-ink t-small">−1</text>
-          <rect x="251" y="88" width="28" height="24" rx="6" class="d-box"/><text x="265" y="105" class="d-soft t-small">0</text>
-          <rect x="285" y="88" width="28" height="24" rx="6" class="d-box"/><text x="299" y="105" class="d-ink t-small">+1</text>
-          <rect x="217" y="118" width="28" height="24" rx="6" class="d-box"/><text x="231" y="135" class="d-ink t-small">+1</text>
-          <rect x="251" y="118" width="28" height="24" rx="6" class="d-box"/><text x="265" y="135" class="d-ink t-small">−1</text>
-          <rect x="285" y="118" width="28" height="24" rx="6" class="d-box"/><text x="299" y="135" class="d-soft t-small">0</text>
-        </g>
-        <line x1="344" y1="95" x2="366" y2="95" class="d-line" marker-end="url(#ar1)"/>
-
-        <rect x="370" y="20" width="150" height="150" rx="16" class="d-box"/>
-        <text x="445" y="50" text-anchor="middle" class="d-ink t-head">Reference bank</text>
-        <g class="d-human"><circle cx="400" cy="84" r="6"/><circle cx="416" cy="96" r="6"/><circle cx="398" cy="108" r="6"/><circle cx="414" cy="120" r="6"/></g>
-        <g class="d-ai"><circle cx="440" cy="84" r="6"/><circle cx="456" cy="96" r="6"/><circle cx="438" cy="108" r="6"/><circle cx="454" cy="120" r="6"/></g>
-        <g class="d-mixed"><circle cx="480" cy="84" r="6"/><circle cx="496" cy="96" r="6"/><circle cx="478" cy="108" r="6"/><circle cx="494" cy="120" r="6"/></g>
-        <text x="407" y="152" text-anchor="middle" class="t-human t-small">human</text>
-        <text x="447" y="152" text-anchor="middle" class="t-ai t-small">AI</text>
-        <text x="487" y="152" text-anchor="middle" class="t-mixed t-small">mixed</text>
-        <line x1="524" y1="95" x2="546" y2="95" class="d-line" marker-end="url(#ar1)"/>
-
-        <rect x="550" y="20" width="150" height="150" rx="16" class="d-box"/>
-        <text x="625" y="50" text-anchor="middle" class="d-ink t-head">Calibration</text>
-        <line x1="572" y1="128" x2="678" y2="128" class="d-line"/>
-        <g class="d-human"><circle cx="590" cy="118" r="5"/><circle cx="604" cy="118" r="5"/><circle cx="618" cy="118" r="5"/><circle cx="632" cy="118" r="5"/><circle cx="646" cy="118" r="5"/><circle cx="660" cy="118" r="5"/><circle cx="618" cy="105" r="5"/><circle cx="632" cy="105" r="5"/><circle cx="646" cy="105" r="5"/><circle cx="632" cy="92" r="5"/></g>
-        <rect x="578" y="80" width="5" height="56" rx="2.5" class="d-ink"/>
-        <text x="580" y="155" text-anchor="middle" class="d-ink t-small">yours</text>
-        <line x1="704" y1="95" x2="726" y2="95" class="d-line" marker-end="url(#ar1)"/>
-
-        <rect x="730" y="20" width="160" height="150" rx="16" class="d-strong"/>
-        <text x="810" y="50" text-anchor="middle" class="d-ink t-head">Reading</text>
-        <text x="810" y="84" text-anchor="middle" class="d-ink t-head">Uncertain</text>
-        <rect x="748" y="104" width="124" height="14" rx="7" fill="url(#g-strip1)"/>
-        <rect x="796.7" y="99" width="65.3" height="24" rx="8" class="d-band"/>
-        <rect x="836" y="94" width="5" height="34" rx="2.5" class="d-ink"/>
-        <text x="752" y="148" class="t-human t-small">human</text>
-        <text x="870" y="148" text-anchor="end" class="t-ai t-small">AI</text>
-      </svg><svg class="narrow" viewBox="0 0 360 444" role="img" aria-labelledby="d-overview-n"><title id="d-overview-n">Your text goes to a small model on your device, which compares it with a reference bank of human, AI, and mixed texts; calibration turns the comparison into how sure the reading is, and the reading is drawn on the strip.</title><rect x="20" y="10" width="320" height="64" rx="14" class="d-box"/><line x1="180" y1="76" x2="180" y2="96" class="d-line" marker-end="url(#ar1)"/><rect x="20" y="100" width="320" height="64" rx="14" class="d-strong"/><line x1="180" y1="166" x2="180" y2="186" class="d-line" marker-end="url(#ar1)"/><rect x="20" y="190" width="320" height="64" rx="14" class="d-box"/><line x1="180" y1="256" x2="180" y2="276" class="d-line" marker-end="url(#ar1)"/><rect x="20" y="280" width="320" height="64" rx="14" class="d-box"/><line x1="180" y1="346" x2="180" y2="366" class="d-line" marker-end="url(#ar1)"/><rect x="20" y="370" width="320" height="64" rx="14" class="d-strong"/><text x="40" y="48" class="d-ink t-head">Your text</text><rect x="196" y="26" width="120" height="7" rx="3.5" class="d-soft" opacity="0.5"/><rect x="196" y="39" width="100" height="7" rx="3.5" class="d-soft" opacity="0.5"/><rect x="196" y="52" width="112" height="7" rx="3.5" class="d-soft" opacity="0.5"/><text x="40" y="130" class="d-ink t-head">Small model</text><text x="40" y="149" class="d-soft t-small">on your device</text><rect x="214" y="120" width="30" height="24" rx="6" class="d-box"/><text x="229" y="137" text-anchor="middle" class="d-ink t-mono t-small">−1</text><rect x="250" y="120" width="30" height="24" rx="6" class="d-box"/><text x="265" y="137" text-anchor="middle" class="d-soft t-mono t-small">0</text><rect x="286" y="120" width="30" height="24" rx="6" class="d-box"/><text x="301" y="137" text-anchor="middle" class="d-ink t-mono t-small">+1</text><text x="40" y="228" class="d-ink t-head">Reference bank</text><g class="d-human"><circle cx="214.0" cy="214" r="5"/><circle cx="228.0" cy="214" r="5"/><circle cx="214.0" cy="230" r="5"/><circle cx="228.0" cy="230" r="5"/></g><g class="d-ai"><circle cx="254.0" cy="214" r="5"/><circle cx="268.0" cy="214" r="5"/><circle cx="254.0" cy="230" r="5"/><circle cx="268.0" cy="230" r="5"/></g><g class="d-mixed"><circle cx="294.0" cy="214" r="5"/><circle cx="308.0" cy="214" r="5"/><circle cx="294.0" cy="230" r="5"/><circle cx="308.0" cy="230" r="5"/></g><text x="40" y="318" class="d-ink t-head">Calibration</text><line x1="200" y1="328" x2="320" y2="328" class="d-line"/><g class="d-human"><circle cx="226.0" cy="320" r="4.5"/><circle cx="238.0" cy="320" r="4.5"/><circle cx="250.0" cy="320" r="4.5"/><circle cx="262.0" cy="320" r="4.5"/><circle cx="274.0" cy="320" r="4.5"/><circle cx="286.0" cy="320" r="4.5"/><circle cx="298.0" cy="320" r="4.5"/><circle cx="250.0" cy="310" r="4.5"/><circle cx="262.0" cy="310" r="4.5"/><circle cx="274.0" cy="310" r="4.5"/><circle cx="262.0" cy="300" r="4.5"/></g><rect x="206" y="292" width="5" height="42" rx="2.5" class="d-ink"/><text x="40" y="400" class="d-ink t-head">Reading</text><text x="40" y="419" class="d-soft t-small">Uncertain</text><rect x="196" y="396" width="124" height="12" rx="6" fill="url(#g-strip1)"/><rect x="244.7" y="390" width="65.3" height="24" rx="8" class="d-band"/><rect x="284" y="384" width="5" height="36" rx="2.5" class="d-ink"/></svg></div>
+      <div class="frame"><svg class="wide" viewBox="0 0 900 232" role="img" aria-labelledby="d-overview">
+          <title id="d-overview">Your text goes to a small model on your device, which compares it with a reference bank of human, AI, and mixed texts; calibration turns the comparison into how sure the reading is, and the reading is drawn on the strip.</title>
+          <text x="80" y="24" text-anchor="middle" class="d-ink t-head">Your text</text>
+          <rect x="33" y="57" width="88" height="118" rx="10" class="d-under"/>
+          <g>
+            <path d="M36 64 H113 L126 77 V172 a10 10 0 0 1 -10 10 H36 a10 10 0 0 1 -10 -10 V74 a10 10 0 0 1 10 -10 z" class="d-sheet"/>
+            <path d="M113 64 V73 a4 4 0 0 0 4 4 H126" class="d-fold"/>
+            <rect x="36" y="81.8" width="19" height="9" rx="3" class="d-token"/>
+            <rect x="60" y="81.8" width="28.6" height="9" rx="3" class="d-token"/>
+            <rect x="93.6" y="81.8" width="17.4" height="9" rx="3" class="d-token"/>
+            <rect x="36" y="98" width="35" height="9" rx="3" class="d-token"/>
+            <rect x="76" y="98" width="12.6" height="9" rx="3" class="d-token"/>
+            <rect x="93.6" y="98" width="17.4" height="9" rx="3" class="d-token"/>
+            <rect x="36" y="114.3" width="14.2" height="9" rx="3" class="d-token"/>
+            <rect x="55.2" y="114.3" width="22.2" height="9" rx="3" class="d-token"/>
+            <rect x="82.4" y="114.3" width="28.6" height="9" rx="3" class="d-token"/>
+            <rect x="36" y="130.5" width="28.6" height="9" rx="3" class="d-token"/>
+            <rect x="69.6" y="130.5" width="19" height="9" rx="3" class="d-token"/>
+            <rect x="36" y="146.8" width="17.4" height="9" rx="3" class="d-token"/>
+            <rect x="58.4" y="146.8" width="31.8" height="9" rx="3" class="d-token"/>
+            <rect x="95.2" y="146.8" width="15.8" height="9" rx="3" class="d-token"/>
+            <rect x="36" y="163" width="23.8" height="9" rx="3" class="d-token"/>
+            <rect x="64.8" y="163" width="11" height="9" rx="3" class="d-token"/>
+          </g>
+          <path d="M140 120 L168 120" class="d-flow" marker-end="url(#ar1)"/>
+          <text x="248" y="24" text-anchor="middle" class="d-ink t-head">Small model</text>
+          <path d="M184 51 Q176 48 176 57 V183 Q176 192 184 189 L300 156 Q306 154 306 148 V92 Q306 86 300 84 z" class="d-tower" fill="url(#g-tower1)"/>
+          <g>
+            <rect x="186" y="66" width="34" height="24" rx="5" class="w-pos"/>
+            <text x="203" y="82.6" text-anchor="middle" class="w-pos-t t-mono t-cell">+1</text>
+            <rect x="186" y="94" width="34" height="24" rx="5" class="w-zero"/>
+            <text x="203" y="110.6" text-anchor="middle" class="w-zero-t t-mono t-cell">0</text>
+            <rect x="186" y="122" width="34" height="24" rx="5" class="w-neg"/>
+            <text x="203" y="138.6" text-anchor="middle" class="w-neg-t t-mono t-cell">−1</text>
+            <rect x="186" y="150" width="34" height="24" rx="5" class="w-pos"/>
+            <text x="203" y="166.6" text-anchor="middle" class="w-pos-t t-mono t-cell">+1</text>
+            <rect x="225" y="80" width="34" height="24" rx="5" class="w-neg"/>
+            <text x="242" y="96.6" text-anchor="middle" class="w-neg-t t-mono t-cell">−1</text>
+            <rect x="225" y="108" width="34" height="24" rx="5" class="w-pos"/>
+            <text x="242" y="124.6" text-anchor="middle" class="w-pos-t t-mono t-cell">+1</text>
+            <rect x="225" y="136" width="34" height="24" rx="5" class="w-zero"/>
+            <text x="242" y="152.6" text-anchor="middle" class="w-zero-t t-mono t-cell">0</text>
+            <rect x="264" y="94" width="34" height="24" rx="5" class="w-zero"/>
+            <text x="281" y="110.6" text-anchor="middle" class="w-zero-t t-mono t-cell">0</text>
+            <rect x="264" y="122" width="34" height="24" rx="5" class="w-pos"/>
+            <text x="281" y="138.6" text-anchor="middle" class="w-pos-t t-mono t-cell">+1</text>
+          </g>
+          <g>
+            <rect x="315.5" y="75.5" width="17" height="89" rx="5" class="d-sheet"/>
+            <rect x="318" y="78.8" width="12" height="10.5" rx="2" class="d-ink" opacity="0.85"/>
+            <rect x="318" y="90.8" width="12" height="10.5" rx="2" class="d-ink" opacity="0.3"/>
+            <rect x="318" y="102.8" width="12" height="10.5" rx="2" class="d-ink" opacity="0.6"/>
+            <rect x="318" y="114.8" width="12" height="10.5" rx="2" class="d-ink" opacity="0.18"/>
+            <rect x="318" y="126.8" width="12" height="10.5" rx="2" class="d-ink" opacity="0.72"/>
+            <rect x="318" y="138.8" width="12" height="10.5" rx="2" class="d-ink" opacity="0.42"/>
+            <rect x="318" y="150.8" width="12" height="10.5" rx="2" class="d-ink" opacity="0.95"/>
+          </g>
+          <text x="248" y="218" text-anchor="middle" class="d-soft t-small">on your device</text>
+          <path d="M342 120 L368 120" class="d-flow" marker-end="url(#ar1)"/>
+          <text x="450" y="24" text-anchor="middle" class="d-ink t-head">Reference bank</text>
+          <circle cx="450" cy="120" r="72" class="d-sheet"/>
+          <circle cx="450" cy="132" r="17" class="d-arc"/>
+          <circle cx="450" cy="132" r="34" class="d-arc"/>
+          <circle cx="450" cy="132" r="51" class="d-arc"/>
+          <path d="M450 132 L423 134" class="d-link l-human"/>
+          <path d="M450 132 L411 128" class="d-link l-human"/>
+          <path d="M450 132 L443 80" class="d-link l-mixed"/>
+          <path d="M450 132 L455 79" class="d-link l-mixed"/>
+          <path d="M450 132 L479 133" class="d-link l-ai"/>
+          <path d="M450 132 L489 143" class="d-link l-ai"/>
+          <g class="d-human d-node">
+            <circle cx="404" cy="110" r="4.4"/>
+            <circle cx="418" cy="117" r="4.4"/>
+            <circle cx="395" cy="122" r="4.4"/>
+            <circle cx="411" cy="128" r="4.4"/>
+            <circle cx="423" cy="134" r="4.4"/>
+            <circle cx="400" cy="137" r="4.4"/>
+            <circle cx="414" cy="143" r="4.4"/>
+            <circle cx="408" cy="154" r="4.4"/>
+          </g>
+          <g class="d-mixed d-node">
+            <path d="M435 65.4 L440.6 71 L435 76.6 L429.4 71 z"/>
+            <path d="M446 58.4 L451.6 64 L446 69.6 L440.4 64 z"/>
+            <path d="M458 61.4 L463.6 67 L458 72.6 L452.4 67 z"/>
+            <path d="M470 66.4 L475.6 72 L470 77.6 L464.4 72 z"/>
+            <path d="M443 74.4 L448.6 80 L443 85.6 L437.4 80 z"/>
+            <path d="M455 73.4 L460.6 79 L455 84.6 L449.4 79 z"/>
+            <path d="M465 79.4 L470.6 85 L465 90.6 L459.4 85 z"/>
+          </g>
+          <g class="d-ai d-node">
+            <rect x="493" y="105" width="7.9" height="7.9" rx="1.4"/>
+            <rect x="480" y="112" width="7.9" height="7.9" rx="1.4"/>
+            <rect x="500" y="117" width="7.9" height="7.9" rx="1.4"/>
+            <rect x="487" y="123" width="7.9" height="7.9" rx="1.4"/>
+            <rect x="475" y="129" width="7.9" height="7.9" rx="1.4"/>
+            <rect x="497" y="131" width="7.9" height="7.9" rx="1.4"/>
+            <rect x="485" y="139" width="7.9" height="7.9" rx="1.4"/>
+            <rect x="495" y="147" width="7.9" height="7.9" rx="1.4"/>
+          </g>
+          <circle cx="450" cy="132" r="6" class="d-query"/>
+          <text x="402" y="218" text-anchor="middle" class="t-human t-small">human</text>
+          <text x="451" y="218" text-anchor="middle" class="t-mixed t-small">mixed</text>
+          <text x="494" y="218" text-anchor="middle" class="t-ai t-small">AI</text>
+          <path d="M532 120 L558 120" class="d-flow" marker-end="url(#ar1)"/>
+          <text x="638" y="24" text-anchor="middle" class="d-ink t-head">Calibration</text>
+          <path d="M570 174 C570.4 174 571.6 174 572.4 174 573.2 174 574 174 574.9 174 C575.7 174 576.5 173.9 577.3 173.9 578.1 173.9 578.9 173.9 579.7 173.9 C580.5 173.8 581.3 173.8 582.1 173.8 583 173.7 583.8 173.7 584.6 173.6 C585.4 173.5 586.2 173.5 587 173.4 587.8 173.3 588.6 173.1 589.4 173 C590.2 172.8 591 172.7 591.9 172.4 592.7 172.2 593.5 172 594.3 171.7 C595.1 171.4 595.9 171 596.7 170.6 597.5 170.2 598.3 169.8 599.1 169.2 C600 168.7 600.8 168.1 601.6 167.5 602.4 166.8 603.2 166.1 604 165.3 C604.8 164.5 605.6 163.6 606.4 162.6 607.2 161.7 608 160.7 608.9 159.6 C609.7 158.5 610.5 157.3 611.3 156.1 612.1 154.9 612.9 153.6 613.7 152.3 C614.5 151 615.3 149.6 616.1 148.2 617 146.8 617.8 145.3 618.6 143.9 C619.4 142.4 620.2 140.9 621 139.4 621.8 137.8 622.6 136.3 623.4 134.7 C624.2 133.1 625 131.5 625.9 129.9 626.7 128.3 627.5 126.7 628.3 125 C629.1 123.3 629.9 121.6 630.7 119.9 631.5 118.2 632.3 116.4 633.1 114.6 C634 112.9 634.8 111 635.6 109.2 636.4 107.3 637.2 105.4 638 103.5 C638.8 101.6 639.6 99.7 640.4 97.7 641.2 95.8 642 93.8 642.9 91.9 C643.7 90 644.5 88.1 645.3 86.2 646.1 84.4 646.9 82.6 647.7 80.9 C648.5 79.2 649.3 77.5 650.1 76 651 74.5 651.8 73.1 652.6 71.9 C653.4 70.7 654.2 69.6 655 68.8 655.8 67.9 656.6 67.2 657.4 66.7 C658.2 66.3 659 66 659.9 66 660.7 66 661.5 66.2 662.3 66.6 C663.1 67 663.9 67.7 664.7 68.5 665.5 69.4 666.3 70.5 667.1 71.8 C668 73 668.8 74.5 669.6 76.2 670.4 77.8 671.2 79.7 672 81.6 C672.8 83.6 673.6 85.7 674.4 87.9 675.2 90.1 676 92.5 676.9 94.9 C677.7 97.3 678.5 99.7 679.3 102.2 680.1 104.7 680.9 107.3 681.7 109.8 C682.5 112.4 683.3 115 684.1 117.5 685 120 685.8 122.5 686.6 125 C687.4 127.4 688.2 129.9 689 132.2 689.8 134.5 690.6 136.8 691.4 138.9 C692.2 141.1 693 143.2 693.9 145.1 694.7 147.1 695.5 149 696.3 150.7 C697.1 152.4 697.9 154.1 698.7 155.6 699.5 157.1 700.3 158.5 701.1 159.7 C702 161 702.8 162.2 703.6 163.2 704.4 164.3 705.6 165.6 706 166 L706 174 L570 174 z" fill="url(#g-curve1)"/>
+          <rect x="570" y="107" width="29.1" height="67" rx="6" class="d-tail"/>
+          <path d="M570 174 C570.4 174 571.6 174 572.4 174 573.2 174 574 174 574.9 174 C575.7 174 576.5 173.9 577.3 173.9 578.1 173.9 578.9 173.9 579.7 173.9 C580.5 173.8 581.3 173.8 582.1 173.8 583 173.7 583.8 173.7 584.6 173.6 C585.4 173.5 586.2 173.5 587 173.4 587.8 173.3 588.6 173.1 589.4 173 C590.2 172.8 591 172.7 591.9 172.4 592.7 172.2 593.5 172 594.3 171.7 C595.1 171.4 595.9 171 596.7 170.6 597.5 170.2 598.3 169.8 599.1 169.2 C600 168.7 600.8 168.1 601.6 167.5 602.4 166.8 603.2 166.1 604 165.3 C604.8 164.5 605.6 163.6 606.4 162.6 607.2 161.7 608 160.7 608.9 159.6 C609.7 158.5 610.5 157.3 611.3 156.1 612.1 154.9 612.9 153.6 613.7 152.3 C614.5 151 615.3 149.6 616.1 148.2 617 146.8 617.8 145.3 618.6 143.9 C619.4 142.4 620.2 140.9 621 139.4 621.8 137.8 622.6 136.3 623.4 134.7 C624.2 133.1 625 131.5 625.9 129.9 626.7 128.3 627.5 126.7 628.3 125 C629.1 123.3 629.9 121.6 630.7 119.9 631.5 118.2 632.3 116.4 633.1 114.6 C634 112.9 634.8 111 635.6 109.2 636.4 107.3 637.2 105.4 638 103.5 C638.8 101.6 639.6 99.7 640.4 97.7 641.2 95.8 642 93.8 642.9 91.9 C643.7 90 644.5 88.1 645.3 86.2 646.1 84.4 646.9 82.6 647.7 80.9 C648.5 79.2 649.3 77.5 650.1 76 651 74.5 651.8 73.1 652.6 71.9 C653.4 70.7 654.2 69.6 655 68.8 655.8 67.9 656.6 67.2 657.4 66.7 C658.2 66.3 659 66 659.9 66 660.7 66 661.5 66.2 662.3 66.6 C663.1 67 663.9 67.7 664.7 68.5 665.5 69.4 666.3 70.5 667.1 71.8 C668 73 668.8 74.5 669.6 76.2 670.4 77.8 671.2 79.7 672 81.6 C672.8 83.6 673.6 85.7 674.4 87.9 675.2 90.1 676 92.5 676.9 94.9 C677.7 97.3 678.5 99.7 679.3 102.2 680.1 104.7 680.9 107.3 681.7 109.8 C682.5 112.4 683.3 115 684.1 117.5 685 120 685.8 122.5 686.6 125 C687.4 127.4 688.2 129.9 689 132.2 689.8 134.5 690.6 136.8 691.4 138.9 C692.2 141.1 693 143.2 693.9 145.1 694.7 147.1 695.5 149 696.3 150.7 C697.1 152.4 697.9 154.1 698.7 155.6 699.5 157.1 700.3 158.5 701.1 159.7 C702 161 702.8 162.2 703.6 163.2 704.4 164.3 705.6 165.6 706 166" class="d-curve"/>
+          <g class="d-human d-node">
+            <circle cx="622.5" cy="166.2" r="4.5"/>
+            <circle cx="635.1" cy="166.2" r="4.5"/>
+            <circle cx="647.7" cy="166.2" r="4.5"/>
+            <circle cx="660.3" cy="166.2" r="4.5"/>
+            <circle cx="673" cy="166.2" r="4.5"/>
+            <circle cx="685.6" cy="166.2" r="4.5"/>
+            <circle cx="647.7" cy="154.6" r="4.5"/>
+            <circle cx="660.3" cy="154.6" r="4.5"/>
+            <circle cx="673" cy="154.6" r="4.5"/>
+            <circle cx="660.3" cy="142.9" r="4.5"/>
+          </g>
+          <path d="M568 174 H708" class="d-line"/>
+          <rect x="596.6" y="89.8" width="5" height="93.2" rx="2.5" class="d-mark"/>
+          <text x="599" y="218" text-anchor="middle" class="d-ink t-small">yours</text>
+          <path d="M716 120 L738 120" class="d-flow" marker-end="url(#ar1)"/>
+          <text x="818" y="24" text-anchor="middle" class="d-ink t-head">Reading</text>
+          <rect x="748" y="62" width="140" height="116" rx="14" class="d-card"/>
+          <text x="818" y="100" text-anchor="middle" class="d-ink t-word">Uncertain</text>
+          <g>
+            <rect x="760" y="130" width="116" height="14" rx="7" class="d-strip" fill="url(#g-strip1)"/>
+            <rect x="805.6" y="125" width="61" height="24" rx="7" class="d-band"/>
+            <rect x="842.2" y="119" width="5" height="36" rx="2.5" class="d-mark"/>
+          </g>
+          <text x="760" y="218" class="t-human t-small">human</text>
+          <text x="876" y="218" text-anchor="end" class="t-ai t-small">AI</text>
+        </svg>
+        <svg class="narrow" viewBox="0 0 360 760" role="img" aria-labelledby="d-overview-n">
+          <title id="d-overview-n">Your text goes to a small model on your device, which compares it with a reference bank of human, AI, and mixed texts; calibration turns the comparison into how sure the reading is, and the reading is drawn on the strip.</title>
+          <text x="14" y="53" class="d-ink t-head">Your text</text>
+          <rect x="177" y="5" width="134" height="82" rx="10" class="d-under"/>
+          <g>
+            <path d="M179 11 H298 L311 24 V83 a10 10 0 0 1 -10 10 H179 a10 10 0 0 1 -10 -10 V21 a10 10 0 0 1 10 -10 z" class="d-sheet"/>
+            <path d="M298 11 V20 a4 4 0 0 0 4 4 H311" class="d-fold"/>
+            <rect x="179" y="28.8" width="31.6" height="9" rx="3" class="d-token"/>
+            <rect x="215.6" y="28.8" width="46.2" height="9" rx="3" class="d-token"/>
+            <rect x="266.8" y="28.8" width="29.2" height="9" rx="3" class="d-token"/>
+            <rect x="179" y="43.9" width="56" height="9" rx="3" class="d-token"/>
+            <rect x="240" y="43.9" width="21.8" height="9" rx="3" class="d-token"/>
+            <rect x="266.8" y="43.9" width="29.2" height="9" rx="3" class="d-token"/>
+            <rect x="179" y="58.9" width="24.3" height="9" rx="3" class="d-token"/>
+            <rect x="208.3" y="58.9" width="36.5" height="9" rx="3" class="d-token"/>
+            <rect x="249.8" y="58.9" width="46.2" height="9" rx="3" class="d-token"/>
+            <rect x="179" y="74" width="46.2" height="9" rx="3" class="d-token"/>
+            <rect x="230.2" y="74" width="31.6" height="9" rx="3" class="d-token"/>
+          </g>
+          <path d="M240 101 L240 123" class="d-flow" marker-end="url(#ar1)"/>
+          <text x="14" y="180" class="d-ink t-head">Small model</text>
+          <text x="14" y="200" class="d-soft t-small">on your device</text>
+          <path d="M149 132 Q140 132 143 140 L176 228 Q179 235 186 235 H294 Q301 235 304 228 L337 140 Q340 132 331 132 z" class="d-tower" fill="url(#g-tower1)"/>
+          <g>
+            <rect x="156.5" y="141" width="38" height="25" rx="5" class="w-pos"/>
+            <text x="175.5" y="158.1" text-anchor="middle" class="w-pos-t t-mono t-cell">+1</text>
+            <rect x="199.5" y="141" width="38" height="25" rx="5" class="w-zero"/>
+            <text x="218.5" y="158.1" text-anchor="middle" class="w-zero-t t-mono t-cell">0</text>
+            <rect x="242.5" y="141" width="38" height="25" rx="5" class="w-neg"/>
+            <text x="261.5" y="158.1" text-anchor="middle" class="w-neg-t t-mono t-cell">−1</text>
+            <rect x="285.5" y="141" width="38" height="25" rx="5" class="w-pos"/>
+            <text x="304.5" y="158.1" text-anchor="middle" class="w-pos-t t-mono t-cell">+1</text>
+            <rect x="178" y="171" width="38" height="25" rx="5" class="w-neg"/>
+            <text x="197" y="188.1" text-anchor="middle" class="w-neg-t t-mono t-cell">−1</text>
+            <rect x="221" y="171" width="38" height="25" rx="5" class="w-pos"/>
+            <text x="240" y="188.1" text-anchor="middle" class="w-pos-t t-mono t-cell">+1</text>
+            <rect x="264" y="171" width="38" height="25" rx="5" class="w-zero"/>
+            <text x="283" y="188.1" text-anchor="middle" class="w-zero-t t-mono t-cell">0</text>
+            <rect x="199.5" y="201" width="38" height="25" rx="5" class="w-zero"/>
+            <text x="218.5" y="218.1" text-anchor="middle" class="w-zero-t t-mono t-cell">0</text>
+            <rect x="242.5" y="201" width="38" height="25" rx="5" class="w-pos"/>
+            <text x="261.5" y="218.1" text-anchor="middle" class="w-pos-t t-mono t-cell">+1</text>
+          </g>
+          <g>
+            <rect x="195.5" y="244.5" width="89" height="17" rx="5" class="d-sheet"/>
+            <rect x="198.8" y="247" width="10.5" height="12" rx="2" class="d-ink" opacity="0.85"/>
+            <rect x="210.8" y="247" width="10.5" height="12" rx="2" class="d-ink" opacity="0.3"/>
+            <rect x="222.8" y="247" width="10.5" height="12" rx="2" class="d-ink" opacity="0.6"/>
+            <rect x="234.8" y="247" width="10.5" height="12" rx="2" class="d-ink" opacity="0.18"/>
+            <rect x="246.8" y="247" width="10.5" height="12" rx="2" class="d-ink" opacity="0.72"/>
+            <rect x="258.8" y="247" width="10.5" height="12" rx="2" class="d-ink" opacity="0.42"/>
+            <rect x="270.8" y="247" width="10.5" height="12" rx="2" class="d-ink" opacity="0.95"/>
+          </g>
+          <path d="M240 268 L240 290" class="d-flow" marker-end="url(#ar1)"/>
+          <text x="14" y="360" class="d-ink t-head">Reference</text>
+          <text x="14" y="379" class="d-ink t-head">bank</text>
+          <circle cx="240" cy="366" r="66" class="d-sheet"/>
+          <circle cx="240" cy="377" r="15.6" class="d-arc"/>
+          <circle cx="240" cy="377" r="31.2" class="d-arc"/>
+          <circle cx="240" cy="377" r="46.8" class="d-arc"/>
+          <path d="M240 377 L215.2 378.8" class="d-link l-human"/>
+          <path d="M240 377 L204.2 373.3" class="d-link l-human"/>
+          <path d="M240 377 L233.6 329.3" class="d-link l-mixed"/>
+          <path d="M240 377 L244.6 328.4" class="d-link l-mixed"/>
+          <path d="M240 377 L266.6 377.9" class="d-link l-ai"/>
+          <path d="M240 377 L275.8 387.1" class="d-link l-ai"/>
+          <g class="d-human d-node">
+            <circle cx="197.8" cy="356.8" r="4"/>
+            <circle cx="210.7" cy="363.2" r="4"/>
+            <circle cx="189.6" cy="367.8" r="4"/>
+            <circle cx="204.2" cy="373.3" r="4"/>
+            <circle cx="215.2" cy="378.8" r="4"/>
+            <circle cx="194.2" cy="381.6" r="4"/>
+            <circle cx="207" cy="387.1" r="4"/>
+            <circle cx="201.5" cy="397.2" r="4"/>
+          </g>
+          <g class="d-mixed d-node">
+            <path d="M226.2 315.9 L231.4 321.1 L226.2 326.2 L221.1 321.1 z"/>
+            <path d="M236.3 309.5 L241.5 314.7 L236.3 319.8 L231.2 314.7 z"/>
+            <path d="M247.3 312.3 L252.5 317.4 L247.3 322.6 L242.2 317.4 z"/>
+            <path d="M258.3 316.8 L263.5 322 L258.3 327.2 L253.2 322 z"/>
+            <path d="M233.6 324.2 L238.7 329.3 L233.6 334.5 L228.4 329.3 z"/>
+            <path d="M244.6 323.3 L249.7 328.4 L244.6 333.6 L239.4 328.4 z"/>
+            <path d="M253.8 328.8 L258.9 333.9 L253.8 339.1 L248.6 333.9 z"/>
+          </g>
+          <g class="d-ai d-node">
+            <rect x="279.5" y="352.3" width="7.3" height="7.3" rx="1.4"/>
+            <rect x="267.5" y="358.7" width="7.3" height="7.3" rx="1.4"/>
+            <rect x="285.9" y="363.3" width="7.3" height="7.3" rx="1.4"/>
+            <rect x="274" y="368.8" width="7.3" height="7.3" rx="1.4"/>
+            <rect x="263" y="374.3" width="7.3" height="7.3" rx="1.4"/>
+            <rect x="283.1" y="376.1" width="7.3" height="7.3" rx="1.4"/>
+            <rect x="272.1" y="383.5" width="7.3" height="7.3" rx="1.4"/>
+            <rect x="281.3" y="390.8" width="7.3" height="7.3" rx="1.4"/>
+          </g>
+          <circle cx="240" cy="377" r="6" class="d-query"/>
+          <text x="158" y="452" text-anchor="middle" class="t-human t-small">human</text>
+          <text x="243" y="452" text-anchor="middle" class="t-mixed t-small">mixed</text>
+          <text x="316" y="452" text-anchor="middle" class="t-ai t-small">AI</text>
+          <path d="M240 464 L240 486" class="d-flow" marker-end="url(#ar1)"/>
+          <text x="14" y="552" class="d-ink t-head">Calibration</text>
+          <path d="M164 590 C164.5 590 165.8 590 166.7 590 167.6 590 168.5 590 169.4 590 C170.3 590 171.2 589.9 172.1 589.9 173 589.9 174 589.9 174.9 589.9 C175.8 589.9 176.7 589.8 177.6 589.8 178.5 589.8 179.4 589.7 180.3 589.7 C181.2 589.6 182.1 589.5 183 589.5 183.9 589.4 184.8 589.3 185.7 589.1 C186.6 589 187.5 588.9 188.4 588.7 189.3 588.5 190.2 588.3 191.1 588 C192 587.8 193 587.5 193.9 587.1 194.8 586.8 195.7 586.4 196.6 585.9 C197.5 585.5 198.4 585 199.3 584.4 200.2 583.9 201.1 583.2 202 582.6 C202.9 581.9 203.8 581.1 204.7 580.3 205.6 579.5 206.5 578.6 207.4 577.7 C208.3 576.8 209.2 575.8 210.1 574.8 211 573.7 212 572.6 212.9 571.5 C213.8 570.4 214.7 569.2 215.6 568 216.5 566.8 217.4 565.6 218.3 564.3 C219.2 563.1 220.1 561.8 221 560.5 221.9 559.2 222.8 557.9 223.7 556.5 C224.6 555.2 225.5 553.8 226.4 552.5 227.3 551.1 228.2 549.7 229.1 548.3 C230 546.8 231 545.4 231.9 543.9 232.8 542.5 233.7 541 234.6 539.4 C235.5 537.9 236.4 536.4 237.3 534.8 238.2 533.2 239.1 531.6 240 530 C240.9 528.3 241.8 526.7 242.7 525 243.6 523.4 244.5 521.7 245.4 520.1 C246.3 518.4 247.2 516.8 248.1 515.2 249 513.7 250 512.1 250.9 510.7 C251.8 509.2 252.7 507.8 253.6 506.5 254.5 505.3 255.4 504.1 256.3 503 C257.2 502 258.1 501.1 259 500.4 259.9 499.6 260.8 499 261.7 498.6 C262.6 498.2 263.5 498 264.4 498 265.3 498 266.2 498.1 267.1 498.5 C268 498.9 269 499.4 269.9 500.2 270.8 500.9 271.7 501.8 272.6 502.9 C273.5 504 274.4 505.3 275.3 506.7 276.2 508.1 277.1 509.7 278 511.3 C278.9 513 279.8 514.8 280.7 516.7 281.6 518.6 282.5 520.6 283.4 522.6 C284.3 524.6 285.2 526.7 286.1 528.9 287 531 288 533.2 288.9 535.4 C289.8 537.5 290.7 539.7 291.6 541.9 292.5 544 293.4 546.2 294.3 548.3 C295.2 550.3 296.1 552.4 297 554.4 297.9 556.4 298.8 558.3 299.7 560.1 C300.6 562 301.5 563.7 302.4 565.4 303.3 567.1 304.2 568.7 305.1 570.2 C306 571.6 307 573 307.9 574.3 308.8 575.6 309.7 576.8 310.6 577.9 C311.5 578.9 312.4 579.9 313.3 580.8 314.2 581.7 315.5 582.8 316 583.2 L316 590 L164 590 z" fill="url(#g-curve1)"/>
+          <rect x="164" y="533" width="32.6" height="57" rx="6" class="d-tail"/>
+          <path d="M164 590 C164.5 590 165.8 590 166.7 590 167.6 590 168.5 590 169.4 590 C170.3 590 171.2 589.9 172.1 589.9 173 589.9 174 589.9 174.9 589.9 C175.8 589.9 176.7 589.8 177.6 589.8 178.5 589.8 179.4 589.7 180.3 589.7 C181.2 589.6 182.1 589.5 183 589.5 183.9 589.4 184.8 589.3 185.7 589.1 C186.6 589 187.5 588.9 188.4 588.7 189.3 588.5 190.2 588.3 191.1 588 C192 587.8 193 587.5 193.9 587.1 194.8 586.8 195.7 586.4 196.6 585.9 C197.5 585.5 198.4 585 199.3 584.4 200.2 583.9 201.1 583.2 202 582.6 C202.9 581.9 203.8 581.1 204.7 580.3 205.6 579.5 206.5 578.6 207.4 577.7 C208.3 576.8 209.2 575.8 210.1 574.8 211 573.7 212 572.6 212.9 571.5 C213.8 570.4 214.7 569.2 215.6 568 216.5 566.8 217.4 565.6 218.3 564.3 C219.2 563.1 220.1 561.8 221 560.5 221.9 559.2 222.8 557.9 223.7 556.5 C224.6 555.2 225.5 553.8 226.4 552.5 227.3 551.1 228.2 549.7 229.1 548.3 C230 546.8 231 545.4 231.9 543.9 232.8 542.5 233.7 541 234.6 539.4 C235.5 537.9 236.4 536.4 237.3 534.8 238.2 533.2 239.1 531.6 240 530 C240.9 528.3 241.8 526.7 242.7 525 243.6 523.4 244.5 521.7 245.4 520.1 C246.3 518.4 247.2 516.8 248.1 515.2 249 513.7 250 512.1 250.9 510.7 C251.8 509.2 252.7 507.8 253.6 506.5 254.5 505.3 255.4 504.1 256.3 503 C257.2 502 258.1 501.1 259 500.4 259.9 499.6 260.8 499 261.7 498.6 C262.6 498.2 263.5 498 264.4 498 265.3 498 266.2 498.1 267.1 498.5 C268 498.9 269 499.4 269.9 500.2 270.8 500.9 271.7 501.8 272.6 502.9 C273.5 504 274.4 505.3 275.3 506.7 276.2 508.1 277.1 509.7 278 511.3 C278.9 513 279.8 514.8 280.7 516.7 281.6 518.6 282.5 520.6 283.4 522.6 C284.3 524.6 285.2 526.7 286.1 528.9 287 531 288 533.2 288.9 535.4 C289.8 537.5 290.7 539.7 291.6 541.9 292.5 544 293.4 546.2 294.3 548.3 C295.2 550.3 296.1 552.4 297 554.4 297.9 556.4 298.8 558.3 299.7 560.1 C300.6 562 301.5 563.7 302.4 565.4 303.3 567.1 304.2 568.7 305.1 570.2 C306 571.6 307 573 307.9 574.3 308.8 575.6 309.7 576.8 310.6 577.9 C311.5 578.9 312.4 579.9 313.3 580.8 314.2 581.7 315.5 582.8 316 583.2" class="d-curve"/>
+          <g class="d-human d-node">
+            <circle cx="222.6" cy="581.3" r="5"/>
+            <circle cx="236.7" cy="581.3" r="5"/>
+            <circle cx="250.9" cy="581.3" r="5"/>
+            <circle cx="265" cy="581.3" r="5"/>
+            <circle cx="279.1" cy="581.3" r="5"/>
+            <circle cx="293.2" cy="581.3" r="5"/>
+            <circle cx="250.9" cy="568.3" r="5"/>
+            <circle cx="265" cy="568.3" r="5"/>
+            <circle cx="279.1" cy="568.3" r="5"/>
+            <circle cx="265" cy="555.3" r="5"/>
+          </g>
+          <path d="M162 590 H318" class="d-line"/>
+          <rect x="194.1" y="518.2" width="5" height="80.8" rx="2.5" class="d-mark"/>
+          <text x="197" y="618" text-anchor="middle" class="d-ink t-small">yours</text>
+          <path d="M240 626 L240 648" class="d-flow" marker-end="url(#ar1)"/>
+          <text x="14" y="700" class="d-ink t-head">Reading</text>
+          <rect x="140" y="657" width="206" height="92" rx="14" class="d-card"/>
+          <text x="243" y="685" text-anchor="middle" class="d-ink t-word">Uncertain</text>
+          <g>
+            <rect x="156" y="706" width="174" height="13" rx="6.5" class="d-strip" fill="url(#g-strip1)"/>
+            <rect x="224.4" y="701" width="91.5" height="23" rx="7" class="d-band"/>
+            <rect x="280.5" y="695" width="5" height="35" rx="2.5" class="d-mark"/>
+          </g>
+        </svg></div>
       <figcaption>A reading in five steps. Everything here happens on your device: in the desktop program, or inside the browser page.</figcaption>
     </figure>
   </div>
@@ -105,30 +322,108 @@
         <div class="body">
           <p>The model is a <strong>BitNet b1.58 encoder</strong>: every weight is −1, 0, or +1, and the values passing between layers are 8-bit integers, so its heaviest arithmetic is adding and subtracting.</p>
           <figure class="diagram" style="margin:1rem 0">
-            <div class="frame"><svg class="wide" viewBox="0 0 640 180" role="img" aria-labelledby="d-ternary">
-              <title id="d-ternary">A row of ternary weights, minus 1, 0, plus 1, plus 1, 0, minus 1, times a row of inputs a1 to a6 gives minus a1 plus a3 plus a4 minus a6.</title>
-              <text x="10" y="26" class="d-soft t-small">weights</text>
-              <g class="t-mono" text-anchor="middle">
-                <rect x="10" y="36" width="50" height="38" rx="10" class="d-box"/><text x="35" y="60" class="d-ink">−1</text>
-                <rect x="66" y="36" width="50" height="38" rx="10" class="d-box"/><text x="91" y="60" class="d-soft">0</text>
-                <rect x="122" y="36" width="50" height="38" rx="10" class="d-box"/><text x="147" y="60" class="d-ink">+1</text>
-                <rect x="178" y="36" width="50" height="38" rx="10" class="d-box"/><text x="203" y="60" class="d-ink">+1</text>
-                <rect x="234" y="36" width="50" height="38" rx="10" class="d-box"/><text x="259" y="60" class="d-soft">0</text>
-                <rect x="290" y="36" width="50" height="38" rx="10" class="d-box"/><text x="315" y="60" class="d-ink">−1</text>
-              </g>
-              <text x="10" y="110" class="d-soft t-small">inputs</text>
-              <g class="t-mono" text-anchor="middle">
-                <rect x="10" y="120" width="50" height="38" rx="10" class="d-box"/><text x="35" y="144" class="d-ink">a1</text>
-                <rect x="66" y="120" width="50" height="38" rx="10" class="d-box"/><text x="91" y="144" class="d-ink">a2</text>
-                <rect x="122" y="120" width="50" height="38" rx="10" class="d-box"/><text x="147" y="144" class="d-ink">a3</text>
-                <rect x="178" y="120" width="50" height="38" rx="10" class="d-box"/><text x="203" y="144" class="d-ink">a4</text>
-                <rect x="234" y="120" width="50" height="38" rx="10" class="d-box"/><text x="259" y="144" class="d-ink">a5</text>
-                <rect x="290" y="120" width="50" height="38" rx="10" class="d-box"/><text x="315" y="144" class="d-ink">a6</text>
-              </g>
-              <line x1="352" y1="98" x2="392" y2="98" class="d-line" marker-end="url(#ar1)"/>
-              <rect x="400" y="72" width="230" height="52" rx="14" class="d-strong"/>
-              <text x="515" y="104" text-anchor="middle" class="d-ink t-mono" style="font-size:17px">−a1 + a3 + a4 − a6</text>
-            </svg><svg class="narrow" viewBox="0 0 340 232" role="img" aria-labelledby="d-ternary-n"><title id="d-ternary-n">A row of ternary weights, minus 1, 0, plus 1, plus 1, 0, minus 1, times a row of inputs a1 to a6 gives minus a1 plus a3 plus a4 minus a6.</title><text x="10" y="18" class="d-soft t-small">weights</text><text x="10" y="90" class="d-soft t-small">inputs</text><rect x="10" y="26" width="48" height="36" rx="10" class="d-box"/><text x="34" y="49" text-anchor="middle" class="d-ink t-mono">−1</text><rect x="10" y="98" width="48" height="36" rx="10" class="d-box"/><text x="34" y="121" text-anchor="middle" class="d-ink t-mono">a1</text><rect x="64" y="26" width="48" height="36" rx="10" class="d-box"/><text x="88" y="49" text-anchor="middle" class="d-soft t-mono">0</text><rect x="64" y="98" width="48" height="36" rx="10" class="d-box"/><text x="88" y="121" text-anchor="middle" class="d-ink t-mono">a2</text><rect x="118" y="26" width="48" height="36" rx="10" class="d-box"/><text x="142" y="49" text-anchor="middle" class="d-ink t-mono">+1</text><rect x="118" y="98" width="48" height="36" rx="10" class="d-box"/><text x="142" y="121" text-anchor="middle" class="d-ink t-mono">a3</text><rect x="172" y="26" width="48" height="36" rx="10" class="d-box"/><text x="196" y="49" text-anchor="middle" class="d-ink t-mono">+1</text><rect x="172" y="98" width="48" height="36" rx="10" class="d-box"/><text x="196" y="121" text-anchor="middle" class="d-ink t-mono">a4</text><rect x="226" y="26" width="48" height="36" rx="10" class="d-box"/><text x="250" y="49" text-anchor="middle" class="d-soft t-mono">0</text><rect x="226" y="98" width="48" height="36" rx="10" class="d-box"/><text x="250" y="121" text-anchor="middle" class="d-ink t-mono">a5</text><rect x="280" y="26" width="48" height="36" rx="10" class="d-box"/><text x="304" y="49" text-anchor="middle" class="d-ink t-mono">−1</text><rect x="280" y="98" width="48" height="36" rx="10" class="d-box"/><text x="304" y="121" text-anchor="middle" class="d-ink t-mono">a6</text><line x1="170" y1="142" x2="170" y2="166" class="d-line" marker-end="url(#ar1)"/><rect x="50" y="172" width="240" height="50" rx="14" class="d-strong"/><text x="170" y="203" text-anchor="middle" class="d-ink t-mono" style="font-size:17px">−a1 + a3 + a4 − a6</text></svg></div>
+            <div class="frame"><svg class="wide" viewBox="0 0 640 172" role="img" aria-labelledby="d-ternary">
+          <title id="d-ternary">A row of ternary weights, minus 1, 0, plus 1, plus 1, 0, minus 1, times a row of inputs a1 to a6 gives minus a1 plus a3 plus a4 minus a6.</title>
+          <text x="4" y="41" class="d-soft t-small">weights</text>
+          <text x="4" y="141" class="d-soft t-small">inputs</text>
+          <path d="M84 86 H352" class="d-line"/>
+          <path d="M84 54 V118" class="d-line"/>
+          <path d="M130 54 V77 M130 95 V118" class="d-skip"/>
+          <path d="M176 54 V118" class="d-line"/>
+          <path d="M222 54 V118" class="d-line"/>
+          <path d="M268 54 V77 M268 95 V118" class="d-skip"/>
+          <path d="M314 54 V118" class="d-line"/>
+          <g>
+            <circle cx="84" cy="86" r="11" class="d-op"/>
+            <path d="M79.5 86 H88.5" class="d-sign"/>
+            <rect x="64" y="18" width="40" height="36" rx="8" class="w-neg"/>
+            <text x="84" y="40.6" text-anchor="middle" class="w-neg-t t-mono ">−1</text>
+            <rect x="64" y="118" width="40" height="36" rx="8" class="d-slab"/>
+            <text x="84" y="140.6" text-anchor="middle" class="d-ink t-mono">a1</text>
+            <rect x="110" y="18" width="40" height="36" rx="8" class="w-zero"/>
+            <text x="130" y="40.6" text-anchor="middle" class="w-zero-t t-mono ">0</text>
+            <rect x="110" y="118" width="40" height="36" rx="8" class="w-zero"/>
+            <text x="130" y="140.6" text-anchor="middle" class="d-soft t-mono">a2</text>
+            <circle cx="176" cy="86" r="11" class="d-op"/>
+            <path d="M171.5 86 H180.5 M176 81.5 V90.5" class="d-sign"/>
+            <rect x="156" y="18" width="40" height="36" rx="8" class="w-pos"/>
+            <text x="176" y="40.6" text-anchor="middle" class="w-pos-t t-mono ">+1</text>
+            <rect x="156" y="118" width="40" height="36" rx="8" class="d-slab"/>
+            <text x="176" y="140.6" text-anchor="middle" class="d-ink t-mono">a3</text>
+            <circle cx="222" cy="86" r="11" class="d-op"/>
+            <path d="M217.5 86 H226.5 M222 81.5 V90.5" class="d-sign"/>
+            <rect x="202" y="18" width="40" height="36" rx="8" class="w-pos"/>
+            <text x="222" y="40.6" text-anchor="middle" class="w-pos-t t-mono ">+1</text>
+            <rect x="202" y="118" width="40" height="36" rx="8" class="d-slab"/>
+            <text x="222" y="140.6" text-anchor="middle" class="d-ink t-mono">a4</text>
+            <rect x="248" y="18" width="40" height="36" rx="8" class="w-zero"/>
+            <text x="268" y="40.6" text-anchor="middle" class="w-zero-t t-mono ">0</text>
+            <rect x="248" y="118" width="40" height="36" rx="8" class="w-zero"/>
+            <text x="268" y="140.6" text-anchor="middle" class="d-soft t-mono">a5</text>
+            <circle cx="314" cy="86" r="11" class="d-op"/>
+            <path d="M309.5 86 H318.5" class="d-sign"/>
+            <rect x="294" y="18" width="40" height="36" rx="8" class="w-neg"/>
+            <text x="314" y="40.6" text-anchor="middle" class="w-neg-t t-mono ">−1</text>
+            <rect x="294" y="118" width="40" height="36" rx="8" class="d-slab"/>
+            <text x="314" y="140.6" text-anchor="middle" class="d-ink t-mono">a6</text>
+          </g>
+          <circle cx="368" cy="86" r="16" class="d-op d-op-strong"/>
+          <text x="368" y="92" text-anchor="middle" class="d-ink t-sum">&#931;</text>
+          <path d="M388 86 L412 86" class="d-flow" marker-end="url(#ar1)"/>
+          <rect x="418" y="60" width="218" height="52" rx="12" class="d-card"/>
+          <text x="527" y="92" text-anchor="middle" class="d-ink t-mono t-sumline">−a1 + a3 + a4 − a6</text>
+        </svg>
+        <svg class="narrow" viewBox="0 0 340 298" role="img" aria-labelledby="d-ternary-n">
+          <title id="d-ternary-n">A row of ternary weights, minus 1, 0, plus 1, plus 1, 0, minus 1, times a row of inputs a1 to a6 gives minus a1 plus a3 plus a4 minus a6.</title>
+          <text x="8" y="16" class="d-soft t-small">weights</text>
+          <text x="8" y="176" class="d-soft t-small">inputs</text>
+          <path d="M31 90 H322 a10 10 0 0 1 10 10 V184 a10 10 0 0 1 -10 10 H186" class="d-line"/>
+          <path d="M31 62 V118" class="d-line"/>
+          <path d="M83 62 V81 M83 99 V118" class="d-skip"/>
+          <path d="M135 62 V118" class="d-line"/>
+          <path d="M187 62 V118" class="d-line"/>
+          <path d="M239 62 V81 M239 99 V118" class="d-skip"/>
+          <path d="M291 62 V118" class="d-line"/>
+          <g>
+            <circle cx="31" cy="90" r="11" class="d-op"/>
+            <path d="M26.5 90 H35.5" class="d-sign"/>
+            <rect x="8" y="26" width="46" height="36" rx="8" class="w-neg"/>
+            <text x="31" y="48.6" text-anchor="middle" class="w-neg-t t-mono ">−1</text>
+            <rect x="8" y="118" width="46" height="36" rx="8" class="d-slab"/>
+            <text x="31" y="140.6" text-anchor="middle" class="d-ink t-mono">a1</text>
+            <rect x="60" y="26" width="46" height="36" rx="8" class="w-zero"/>
+            <text x="83" y="48.6" text-anchor="middle" class="w-zero-t t-mono ">0</text>
+            <rect x="60" y="118" width="46" height="36" rx="8" class="w-zero"/>
+            <text x="83" y="140.6" text-anchor="middle" class="d-soft t-mono">a2</text>
+            <circle cx="135" cy="90" r="11" class="d-op"/>
+            <path d="M130.5 90 H139.5 M135 85.5 V94.5" class="d-sign"/>
+            <rect x="112" y="26" width="46" height="36" rx="8" class="w-pos"/>
+            <text x="135" y="48.6" text-anchor="middle" class="w-pos-t t-mono ">+1</text>
+            <rect x="112" y="118" width="46" height="36" rx="8" class="d-slab"/>
+            <text x="135" y="140.6" text-anchor="middle" class="d-ink t-mono">a3</text>
+            <circle cx="187" cy="90" r="11" class="d-op"/>
+            <path d="M182.5 90 H191.5 M187 85.5 V94.5" class="d-sign"/>
+            <rect x="164" y="26" width="46" height="36" rx="8" class="w-pos"/>
+            <text x="187" y="48.6" text-anchor="middle" class="w-pos-t t-mono ">+1</text>
+            <rect x="164" y="118" width="46" height="36" rx="8" class="d-slab"/>
+            <text x="187" y="140.6" text-anchor="middle" class="d-ink t-mono">a4</text>
+            <rect x="216" y="26" width="46" height="36" rx="8" class="w-zero"/>
+            <text x="239" y="48.6" text-anchor="middle" class="w-zero-t t-mono ">0</text>
+            <rect x="216" y="118" width="46" height="36" rx="8" class="w-zero"/>
+            <text x="239" y="140.6" text-anchor="middle" class="d-soft t-mono">a5</text>
+            <circle cx="291" cy="90" r="11" class="d-op"/>
+            <path d="M286.5 90 H295.5" class="d-sign"/>
+            <rect x="268" y="26" width="46" height="36" rx="8" class="w-neg"/>
+            <text x="291" y="48.6" text-anchor="middle" class="w-neg-t t-mono ">−1</text>
+            <rect x="268" y="118" width="46" height="36" rx="8" class="d-slab"/>
+            <text x="291" y="140.6" text-anchor="middle" class="d-ink t-mono">a6</text>
+          </g>
+          <circle cx="170" cy="194" r="16" class="d-op d-op-strong"/>
+          <text x="170" y="200" text-anchor="middle" class="d-ink t-sum">&#931;</text>
+          <path d="M170 214 L170 234" class="d-flow" marker-end="url(#ar1)"/>
+          <rect x="50" y="240" width="240" height="50" rx="12" class="d-card"/>
+          <text x="170" y="271" text-anchor="middle" class="d-ink t-mono t-sumline">−a1 + a3 + a4 − a6</text>
+        </svg></div>
             <figcaption>A weight of 0 skips its input, and the others add or subtract it; one multiply per output scales the sum.</figcaption>
           </figure>
           <p>Each layer looks at nearby tokens, in blocks that shift by half a block on alternate layers so that information still crosses them, which keeps the cost in proportion to the text's length. The model was trained from scratch on labeled pairs of texts: for every pair in a batch it learned to say whether the two share an origin, and each training text was shown in a new form every time (formatting, dashes, quotes, wrapping, a few synonyms, cut mid-sentence) so that how a text looks says nothing of who wrote it. Its tokenizer is ModernBERT's, which works on bytes, so no text is unreadable to it.</p>
@@ -148,29 +443,182 @@
     </div>
     <div class="wrap">
       <figure class="diagram">
-        <div class="frame"><svg class="wide" viewBox="0 0 860 250" role="img" aria-labelledby="d-bank">
+        <div class="frame"><svg class="wide" viewBox="0 0 860 270" role="img" aria-labelledby="d-bank">
           <title id="d-bank">Your text's vector goes through the pair head and is compared with every text in the human, AI, and mixed banks; the average same-origin probability per bank gives the three shares.</title>
-          <rect x="10" y="100" width="130" height="50" rx="14" class="d-box"/>
-          <text x="75" y="130" text-anchor="middle" class="d-ink t-head">Your text</text>
-          <line x1="144" y1="125" x2="176" y2="125" class="d-line" marker-end="url(#ar1)"/>
-          <rect x="180" y="92" width="130" height="66" rx="14" class="d-strong"/>
-          <text x="245" y="130" text-anchor="middle" class="d-ink t-head">Pair head</text>
-          <line x1="314" y1="114" x2="384" y2="70" class="d-line" marker-end="url(#ar1)"/>
-          <line x1="314" y1="125" x2="544" y2="70" class="d-line" marker-end="url(#ar1)"/>
-          <line x1="314" y1="136" x2="704" y2="70" class="d-line" marker-end="url(#ar1)"/>
-          <text x="440" y="22" text-anchor="middle" class="t-human t-head">Human bank</text>
-          <text x="600" y="22" text-anchor="middle" class="t-ai t-head">AI bank</text>
-          <text x="760" y="22" text-anchor="middle" class="t-mixed t-head">Mixed bank</text>
-          <g class="d-human"><circle cx="410" cy="40" r="6"/><circle cx="430" cy="40" r="6"/><circle cx="450" cy="40" r="6"/><circle cx="470" cy="40" r="6"/><circle cx="410" cy="58" r="6"/><circle cx="430" cy="58" r="6"/><circle cx="450" cy="58" r="6"/><circle cx="470" cy="58" r="6"/></g>
-          <g class="d-ai"><circle cx="570" cy="40" r="6"/><circle cx="590" cy="40" r="6"/><circle cx="610" cy="40" r="6"/><circle cx="630" cy="40" r="6"/><circle cx="570" cy="58" r="6"/><circle cx="590" cy="58" r="6"/><circle cx="610" cy="58" r="6"/><circle cx="630" cy="58" r="6"/></g>
-          <g class="d-mixed"><circle cx="730" cy="40" r="6"/><circle cx="750" cy="40" r="6"/><circle cx="770" cy="40" r="6"/><circle cx="790" cy="40" r="6"/><circle cx="730" cy="58" r="6"/><circle cx="750" cy="58" r="6"/><circle cx="770" cy="58" r="6"/><circle cx="790" cy="58" r="6"/></g>
-          <rect x="400" y="170" width="90" height="18" rx="9" class="d-human"/>
-          <rect x="560" y="170" width="44" height="18" rx="9" class="d-ai"/>
-          <rect x="720" y="170" width="28" height="18" rx="9" class="d-mixed"/>
-          <text x="400" y="214" class="t-human t-small">share, human</text>
-          <text x="560" y="214" class="t-ai t-small">share, AI</text>
-          <text x="720" y="214" class="t-mixed t-small">share, mixed</text>
-        </svg><svg class="narrow" viewBox="0 0 360 290" role="img" aria-labelledby="d-bank-n"><title id="d-bank-n">Your text's vector goes through the pair head and is compared with every text in the human, AI, and mixed banks; the average same-origin probability per bank gives the three shares.</title><rect x="110" y="10" width="140" height="40" rx="12" class="d-box"/><text x="180" y="35" text-anchor="middle" class="d-ink t-head">Your text</text><line x1="180" y1="52" x2="180" y2="74" class="d-line" marker-end="url(#ar1)"/><rect x="110" y="78" width="140" height="44" rx="12" class="d-strong"/><text x="180" y="105" text-anchor="middle" class="d-ink t-head">Pair head</text><line x1="180" y1="124" x2="60" y2="160" class="d-line" marker-end="url(#ar1)"/><text x="60" y="180" text-anchor="middle" class="t-human t-head">Human bank</text><g class="d-human"><circle cx="36.0" cy="196" r="5"/><circle cx="52.0" cy="196" r="5"/><circle cx="68.0" cy="196" r="5"/><circle cx="84.0" cy="196" r="5"/><circle cx="36.0" cy="212" r="5"/><circle cx="52.0" cy="212" r="5"/><circle cx="68.0" cy="212" r="5"/><circle cx="84.0" cy="212" r="5"/></g><rect x="20" y="232" width="80" height="16" rx="8" class="d-human"/><text x="60" y="272" text-anchor="middle" class="t-human t-small">share, human</text><line x1="180" y1="124" x2="180" y2="160" class="d-line" marker-end="url(#ar1)"/><text x="180" y="180" text-anchor="middle" class="t-ai t-head">AI bank</text><g class="d-ai"><circle cx="156.0" cy="196" r="5"/><circle cx="172.0" cy="196" r="5"/><circle cx="188.0" cy="196" r="5"/><circle cx="204.0" cy="196" r="5"/><circle cx="156.0" cy="212" r="5"/><circle cx="172.0" cy="212" r="5"/><circle cx="188.0" cy="212" r="5"/><circle cx="204.0" cy="212" r="5"/></g><rect x="160" y="232" width="40" height="16" rx="8" class="d-ai"/><text x="180" y="272" text-anchor="middle" class="t-ai t-small">share, AI</text><line x1="180" y1="124" x2="300" y2="160" class="d-line" marker-end="url(#ar1)"/><text x="300" y="180" text-anchor="middle" class="t-mixed t-head">Mixed bank</text><g class="d-mixed"><circle cx="276.0" cy="196" r="5"/><circle cx="292.0" cy="196" r="5"/><circle cx="308.0" cy="196" r="5"/><circle cx="324.0" cy="196" r="5"/><circle cx="276.0" cy="212" r="5"/><circle cx="292.0" cy="212" r="5"/><circle cx="308.0" cy="212" r="5"/><circle cx="324.0" cy="212" r="5"/></g><rect x="288" y="232" width="24" height="16" rx="8" class="d-mixed"/><text x="300" y="272" text-anchor="middle" class="t-mixed t-small">share, mixed</text></svg></div>
+          <text x="50" y="68" text-anchor="middle" class="d-ink t-head">Your text</text>
+          <g>
+            <path d="M20 84 H77 L90 97 V176 a10 10 0 0 1 -10 10 H20 a10 10 0 0 1 -10 -10 V94 a10 10 0 0 1 10 -10 z" class="d-sheet"/>
+            <path d="M77 84 V93 a4 4 0 0 0 4 4 H90" class="d-fold"/>
+            <rect x="20" y="101.8" width="17.6" height="8" rx="3" class="d-token"/>
+            <rect x="41.6" y="101.8" width="18.8" height="8" rx="3" class="d-token"/>
+            <rect x="64.4" y="101.8" width="11.6" height="8" rx="3" class="d-token"/>
+            <rect x="20" y="118.3" width="26" height="8" rx="3" class="d-token"/>
+            <rect x="50" y="118.3" width="15.2" height="8" rx="3" class="d-token"/>
+            <rect x="20" y="134.9" width="12.8" height="8" rx="3" class="d-token"/>
+            <rect x="36.8" y="134.9" width="22.4" height="8" rx="3" class="d-token"/>
+            <rect x="63.2" y="134.9" width="12.8" height="8" rx="3" class="d-token"/>
+            <rect x="20" y="151.4" width="20" height="8" rx="3" class="d-token"/>
+            <rect x="44" y="151.4" width="14" height="8" rx="3" class="d-token"/>
+            <rect x="20" y="168" width="14" height="8" rx="3" class="d-token"/>
+            <rect x="38" y="168" width="21.2" height="8" rx="3" class="d-token"/>
+          </g>
+          <path d="M97 135 L118 135" class="d-flow" marker-end="url(#ar1)"/>
+          <g>
+            <rect x="123.5" y="88.5" width="17" height="93" rx="5" class="d-sheet"/>
+            <rect x="126" y="91.8" width="12" height="11.1" rx="2" class="d-ink" opacity="0.85"/>
+            <rect x="126" y="104.3" width="12" height="11.1" rx="2" class="d-ink" opacity="0.3"/>
+            <rect x="126" y="116.9" width="12" height="11.1" rx="2" class="d-ink" opacity="0.6"/>
+            <rect x="126" y="129.5" width="12" height="11.1" rx="2" class="d-ink" opacity="0.18"/>
+            <rect x="126" y="142" width="12" height="11.1" rx="2" class="d-ink" opacity="0.72"/>
+            <rect x="126" y="154.6" width="12" height="11.1" rx="2" class="d-ink" opacity="0.42"/>
+            <rect x="126" y="167.2" width="12" height="11.1" rx="2" class="d-ink" opacity="0.95"/>
+          </g>
+          <path d="M147 135 L166 135" class="d-flow" marker-end="url(#ar1)"/>
+          <path d="M181 82 Q173 79 173 88 V182 Q173 191 181 188 L259 163 Q265 161 265 155 V115 Q265 109 259 107 z" class="d-tower" fill="url(#g-tower1)"/>
+          <text x="219" y="140" text-anchor="middle" class="d-ink t-head">Pair head</text>
+          <path d="M265 135 H288" class="d-line"/>
+          <path d="M401.1 66.8 A122 122 0 0 1 401.1 203.2" class="d-arc"/>
+          <path d="M432.6 45.5 A160 160 0 0 1 432.6 224.5" class="d-arc"/>
+          <path d="M464.1 24.3 A198 198 0 0 1 464.1 245.7" class="d-arc"/>
+          <path d="M510.3 27.9 A236 236 0 0 1 510.3 242.1" class="d-arc"/>
+          <path d="M300 135 L432 52 M300 135 L449 37 M300 135 L452 64 M300 135 L468 49 M300 135 L473 69 M300 135 L483 31 M300 135 L492 55 M300 135 L505 38 M300 135 L511 64 M300 135 L526 49" class="d-link l-human"/>
+          <path d="M300 135 L432 137 M300 135 L449 122 M300 135 L452 149 M300 135 L468 134 M300 135 L473 154 M300 135 L483 116 M300 135 L492 140 M300 135 L505 123 M300 135 L511 149 M300 135 L526 134" class="d-link l-mixed"/>
+          <path d="M300 135 L432 222 M300 135 L449 207 M300 135 L452 234 M300 135 L468 219 M300 135 L473 239 M300 135 L483 201 M300 135 L492 225 M300 135 L505 208 M300 135 L511 234 M300 135 L526 219" class="d-link l-ai"/>
+          <ellipse cx="480" cy="50" rx="66" ry="35" class="d-ring r-human"/>
+          <g class="d-human d-node">
+            <circle cx="432" cy="52" r="5.2"/>
+            <circle cx="449" cy="37" r="5.2"/>
+            <circle cx="452" cy="64" r="5.2"/>
+            <circle cx="468" cy="49" r="5.2"/>
+            <circle cx="473" cy="69" r="5.2"/>
+            <circle cx="483" cy="31" r="5.2"/>
+            <circle cx="492" cy="55" r="5.2"/>
+            <circle cx="505" cy="38" r="5.2"/>
+            <circle cx="511" cy="64" r="5.2"/>
+            <circle cx="526" cy="49" r="5.2"/>
+          </g>
+          <text x="562" y="55" class="t-human t-head">Human bank</text>
+          <path d="M664 50 L688 50" class="d-flow" marker-end="url(#ar1)"/>
+          <rect x="698" y="42" width="156" height="16" rx="8" class="d-track"/>
+          <rect x="698" y="42" width="86.7" height="16" rx="8" class="d-human"/>
+          <text x="698" y="78" class="t-human t-small">share, human</text>
+          <ellipse cx="480" cy="135" rx="66" ry="35" class="d-ring r-mixed"/>
+          <g class="d-mixed d-node">
+            <path d="M432 130.3 L438.7 137 L432 143.7 L425.3 137 z"/>
+            <path d="M449 115.3 L455.7 122 L449 128.7 L442.3 122 z"/>
+            <path d="M452 142.3 L458.7 149 L452 155.7 L445.3 149 z"/>
+            <path d="M468 127.3 L474.7 134 L468 140.7 L461.3 134 z"/>
+            <path d="M473 147.3 L479.7 154 L473 160.7 L466.3 154 z"/>
+            <path d="M483 109.3 L489.7 116 L483 122.7 L476.3 116 z"/>
+            <path d="M492 133.3 L498.7 140 L492 146.7 L485.3 140 z"/>
+            <path d="M505 116.3 L511.7 123 L505 129.7 L498.3 123 z"/>
+            <path d="M511 142.3 L517.7 149 L511 155.7 L504.3 149 z"/>
+            <path d="M526 127.3 L532.7 134 L526 140.7 L519.3 134 z"/>
+          </g>
+          <text x="562" y="140" class="t-mixed t-head">Mixed bank</text>
+          <path d="M664 135 L688 135" class="d-flow" marker-end="url(#ar1)"/>
+          <rect x="698" y="127" width="156" height="16" rx="8" class="d-track"/>
+          <rect x="698" y="127" width="27" height="16" rx="8" class="d-mixed"/>
+          <text x="698" y="163" class="t-mixed t-small">share, mixed</text>
+          <ellipse cx="480" cy="220" rx="66" ry="35" class="d-ring r-ai"/>
+          <g class="d-ai d-node">
+            <rect x="427.3" y="217.3" width="9.4" height="9.4" rx="1.4"/>
+            <rect x="444.3" y="202.3" width="9.4" height="9.4" rx="1.4"/>
+            <rect x="447.3" y="229.3" width="9.4" height="9.4" rx="1.4"/>
+            <rect x="463.3" y="214.3" width="9.4" height="9.4" rx="1.4"/>
+            <rect x="468.3" y="234.3" width="9.4" height="9.4" rx="1.4"/>
+            <rect x="478.3" y="196.3" width="9.4" height="9.4" rx="1.4"/>
+            <rect x="487.3" y="220.3" width="9.4" height="9.4" rx="1.4"/>
+            <rect x="500.3" y="203.3" width="9.4" height="9.4" rx="1.4"/>
+            <rect x="506.3" y="229.3" width="9.4" height="9.4" rx="1.4"/>
+            <rect x="521.3" y="214.3" width="9.4" height="9.4" rx="1.4"/>
+          </g>
+          <text x="562" y="225" class="t-ai t-head">AI bank</text>
+          <path d="M664 220 L688 220" class="d-flow" marker-end="url(#ar1)"/>
+          <rect x="698" y="212" width="156" height="16" rx="8" class="d-track"/>
+          <rect x="698" y="212" width="42.4" height="16" rx="8" class="d-ai"/>
+          <text x="698" y="248" class="t-ai t-small">share, AI</text>
+          <circle cx="300" cy="135" r="14" class="d-halo"/>
+          <circle cx="300" cy="135" r="7" class="d-query"/>
+        </svg>
+        <svg class="narrow" viewBox="0 0 360 380" role="img" aria-labelledby="d-bank-n">
+          <title id="d-bank-n">Your text's vector goes through the pair head and is compared with every text in the human, AI, and mixed banks; the average same-origin probability per bank gives the three shares.</title>
+          <text x="136" y="43" text-anchor="end" class="d-ink t-head">Your text</text>
+          <g>
+            <path d="M158 6 H201 L212 17 V58 a10 10 0 0 1 -10 10 H158 a10 10 0 0 1 -10 -10 V16 a10 10 0 0 1 10 -10 z" class="d-sheet"/>
+            <path d="M201 6 V13 a4 4 0 0 0 4 4 H212" class="d-fold"/>
+            <rect x="158" y="22.6" width="13.6" height="8" rx="3" class="d-token"/>
+            <rect x="175.6" y="22.6" width="22.4" height="8" rx="3" class="d-token"/>
+            <rect x="158" y="36.3" width="22.4" height="8" rx="3" class="d-token"/>
+            <rect x="184.4" y="36.3" width="10.1" height="8" rx="3" class="d-token"/>
+            <rect x="158" y="50" width="11" height="8" rx="3" class="d-token"/>
+            <rect x="173" y="50" width="20.6" height="8" rx="3" class="d-token"/>
+          </g>
+          <path d="M180 74 L180 92" class="d-flow" marker-end="url(#ar1)"/>
+          <path d="M118 98 Q109 98 113 106 L128 138 Q131 144 138 144 H222 Q229 144 232 138 L247 106 Q251 98 242 98 z" class="d-tower" fill="url(#g-tower1)"/>
+          <text x="180" y="126" text-anchor="middle" class="d-ink t-head">Pair head</text>
+          <path d="M180 144 V166" class="d-line"/>
+          <path d="M147.6 201.5 A40 40 0 0 0 212.4 201.5" class="d-arc"/>
+          <path d="M128.2 215.6 A64 64 0 0 0 231.8 215.6" class="d-arc"/>
+          <path d="M108.8 229.7 A88 88 0 0 0 251.2 229.7" class="d-arc"/>
+          <path d="M89.4 243.8 A112 112 0 0 0 270.6 243.8" class="d-arc"/>
+          <path d="M180 178 L23.6 264 M180 178 L37.2 249 M180 178 L39.6 276 M180 178 L52.4 261 M180 178 L56.4 281 M180 178 L64.4 243 M180 178 L71.6 267 M180 178 L82 250 M180 178 L86.8 276 M180 178 L98.8 261" class="d-link l-human"/>
+          <path d="M180 178 L141.6 264 M180 178 L155.2 249 M180 178 L157.6 276 M180 178 L170.4 261 M180 178 L174.4 281 M180 178 L182.4 243 M180 178 L189.6 267 M180 178 L200 250 M180 178 L204.8 276 M180 178 L216.8 261" class="d-link l-mixed"/>
+          <path d="M180 178 L259.6 264 M180 178 L273.2 249 M180 178 L275.6 276 M180 178 L288.4 261 M180 178 L292.4 281 M180 178 L300.4 243 M180 178 L307.6 267 M180 178 L318 250 M180 178 L322.8 276 M180 178 L334.8 261" class="d-link l-ai"/>
+          <ellipse cx="62" cy="262" rx="53" ry="33" class="d-ring r-human"/>
+          <g class="d-human d-node">
+            <circle cx="23.6" cy="264" r="4.6"/>
+            <circle cx="37.2" cy="249" r="4.6"/>
+            <circle cx="39.6" cy="276" r="4.6"/>
+            <circle cx="52.4" cy="261" r="4.6"/>
+            <circle cx="56.4" cy="281" r="4.6"/>
+            <circle cx="64.4" cy="243" r="4.6"/>
+            <circle cx="71.6" cy="267" r="4.6"/>
+            <circle cx="82" cy="250" r="4.6"/>
+            <circle cx="86.8" cy="276" r="4.6"/>
+            <circle cx="98.8" cy="261" r="4.6"/>
+          </g>
+          <text x="62" y="318" text-anchor="middle" class="t-human t-head">Human bank</text>
+          <rect x="12" y="332" width="100" height="14" rx="7" class="d-track"/>
+          <rect x="12" y="332" width="55.6" height="14" rx="7" class="d-human"/>
+          <text x="62" y="368" text-anchor="middle" class="t-human t-small">share, human</text>
+          <ellipse cx="180" cy="262" rx="53" ry="33" class="d-ring r-mixed"/>
+          <g class="d-mixed d-node">
+            <path d="M141.6 258.1 L147.5 264 L141.6 269.9 L135.7 264 z"/>
+            <path d="M155.2 243.1 L161.1 249 L155.2 254.9 L149.3 249 z"/>
+            <path d="M157.6 270.1 L163.5 276 L157.6 281.9 L151.7 276 z"/>
+            <path d="M170.4 255.1 L176.3 261 L170.4 266.9 L164.5 261 z"/>
+            <path d="M174.4 275.1 L180.3 281 L174.4 286.9 L168.5 281 z"/>
+            <path d="M182.4 237.1 L188.3 243 L182.4 248.9 L176.5 243 z"/>
+            <path d="M189.6 261.1 L195.5 267 L189.6 272.9 L183.7 267 z"/>
+            <path d="M200 244.1 L205.9 250 L200 255.9 L194.1 250 z"/>
+            <path d="M204.8 270.1 L210.7 276 L204.8 281.9 L198.9 276 z"/>
+            <path d="M216.8 255.1 L222.7 261 L216.8 266.9 L210.9 261 z"/>
+          </g>
+          <text x="180" y="318" text-anchor="middle" class="t-mixed t-head">Mixed bank</text>
+          <rect x="130" y="332" width="100" height="14" rx="7" class="d-track"/>
+          <rect x="130" y="332" width="17.3" height="14" rx="7" class="d-mixed"/>
+          <text x="180" y="368" text-anchor="middle" class="t-mixed t-small">share, mixed</text>
+          <ellipse cx="298" cy="262" rx="53" ry="33" class="d-ring r-ai"/>
+          <g class="d-ai d-node">
+            <rect x="255.5" y="259.9" width="8.3" height="8.3" rx="1.4"/>
+            <rect x="269.1" y="244.9" width="8.3" height="8.3" rx="1.4"/>
+            <rect x="271.5" y="271.9" width="8.3" height="8.3" rx="1.4"/>
+            <rect x="284.3" y="256.9" width="8.3" height="8.3" rx="1.4"/>
+            <rect x="288.3" y="276.9" width="8.3" height="8.3" rx="1.4"/>
+            <rect x="296.3" y="238.9" width="8.3" height="8.3" rx="1.4"/>
+            <rect x="303.5" y="262.9" width="8.3" height="8.3" rx="1.4"/>
+            <rect x="313.9" y="245.9" width="8.3" height="8.3" rx="1.4"/>
+            <rect x="318.7" y="271.9" width="8.3" height="8.3" rx="1.4"/>
+            <rect x="330.7" y="256.9" width="8.3" height="8.3" rx="1.4"/>
+          </g>
+          <text x="298" y="318" text-anchor="middle" class="t-ai t-head">AI bank</text>
+          <rect x="248" y="332" width="100" height="14" rx="7" class="d-track"/>
+          <rect x="248" y="332" width="27.2" height="14" rx="7" class="d-ai"/>
+          <text x="298" y="368" text-anchor="middle" class="t-ai t-small">share, AI</text>
+          <circle cx="180" cy="178" r="13" class="d-halo"/>
+          <circle cx="180" cy="178" r="6.5" class="d-query"/>
+        </svg></div>
         <figcaption>The comparison with the bank. Each pair gives a probability that the two texts share an origin, and the average over each bank, divided by the three averages' sum, is that origin's share.</figcaption>
       </figure>
     </div>
@@ -193,26 +641,86 @@
     </div>
     <div class="wrap">
       <figure class="diagram">
-        <div class="frame"><svg class="wide" viewBox="0 0 760 170" role="img" aria-labelledby="d-cal">
+        <div class="frame"><svg class="wide" viewBox="0 0 760 194" role="img" aria-labelledby="d-cal">
           <title id="d-cal">Human calibration texts of about the same length lie along an axis from less human to more human; your text sits near the less human end, with only two calibration texts beyond it.</title>
-          <text x="30" y="26" class="t-human t-head">human calibration texts, about this length</text>
-          <rect x="30" y="44" width="148" height="70" rx="12" class="d-soft" opacity="0.12"/>
-          <g class="d-human">
-            <circle cx="70" cy="100" r="6"/><circle cx="128" cy="100" r="6"/>
-            <circle cx="236" cy="100" r="6"/><circle cx="292" cy="100" r="6"/><circle cx="340" cy="100" r="6"/>
-            <circle cx="388" cy="100" r="6"/><circle cx="420" cy="100" r="6"/><circle cx="452" cy="100" r="6"/>
-            <circle cx="480" cy="100" r="6"/><circle cx="506" cy="100" r="6"/><circle cx="530" cy="100" r="6"/>
-            <circle cx="552" cy="100" r="6"/><circle cx="574" cy="100" r="6"/><circle cx="596" cy="100" r="6"/>
-            <circle cx="618" cy="100" r="6"/><circle cx="640" cy="100" r="6"/><circle cx="662" cy="100" r="6"/><circle cx="690" cy="100" r="6"/>
-            <circle cx="452" cy="82" r="6"/><circle cx="530" cy="82" r="6"/><circle cx="574" cy="82" r="6"/><circle cx="618" cy="82" r="6"/>
-            <circle cx="596" cy="64" r="6"/><circle cx="552" cy="64" r="6"/>
+          <text x="30" y="24" class="t-human t-head">human calibration texts, about this length</text>
+          <path d="M30 145.3 C32.1 144.6 38.3 142.6 42.5 141.2 46.7 139.8 50.8 138.2 55 137 C59.2 135.8 63.3 134.7 67.5 133.9 71.7 133.1 75.8 132.7 80 132.3 C84.2 132 88.3 132 92.5 131.9 96.7 131.8 100.8 131.8 105 131.9 C109.2 132 113.3 132 117.5 132.3 121.7 132.6 125.8 133 130 133.8 C134.2 134.5 138.3 135.6 142.5 136.7 146.7 137.8 150.8 139.4 155 140.6 C159.2 141.8 163.3 143.1 167.5 144 171.7 144.8 175.8 145.4 180 145.6 C184.2 145.7 188.3 145.4 192.5 144.7 196.7 144.1 200.8 142.9 205 141.7 C209.2 140.6 213.3 139 217.5 137.8 221.7 136.5 225.8 135.2 230 134.3 C234.2 133.3 238.3 132.6 242.5 132.1 246.7 131.6 250.8 131.3 255 131 C259.2 130.8 263.3 130.6 267.5 130.4 271.7 130.1 275.8 129.8 280 129.5 C284.2 129.2 288.3 128.8 292.5 128.5 296.7 128.2 300.8 128 305 127.7 C309.2 127.5 313.3 127.4 317.5 127.2 321.7 127.1 325.8 127 330 126.8 C334.2 126.7 338.3 126.6 342.5 126.4 346.7 126.2 350.8 126 355 125.6 C359.2 125.2 363.3 124.7 367.5 123.9 371.7 123.2 375.8 122.3 380 121.2 C384.2 120.1 388.3 118.7 392.5 117.3 396.7 115.8 400.8 114.1 405 112.4 C409.2 110.7 413.3 108.7 417.5 106.8 421.7 105 425.8 102.9 430 101.2 C434.2 99.5 438.3 97.8 442.5 96.6 446.7 95.4 450.8 94.5 455 93.8 C459.2 93.2 463.3 93 467.5 92.7 471.7 92.3 475.8 92.4 480 91.7 C484.2 91.1 488.3 90.3 492.5 88.8 496.7 87.3 500.8 85.2 505 82.8 C509.2 80.3 513.3 77.1 517.5 74 521.7 70.9 525.8 67.3 530 64.2 C534.2 61.2 538.3 58.1 542.5 55.6 546.7 53.2 550.8 51 555 49.5 C559.2 47.9 563.3 46.9 567.5 46.3 571.7 45.7 575.8 45.6 580 46 C584.2 46.4 588.3 47.2 592.5 48.5 596.7 49.8 600.8 51.6 605 53.9 C609.2 56.1 613.3 59 617.5 62 621.7 65 625.8 68.6 630 72.1 C634.2 75.6 638.3 79.4 642.5 83 646.7 86.5 650.8 90.1 655 93.4 C659.2 96.8 663.3 100 667.5 103.1 671.7 106.3 675.8 109.2 680 112.3 C684.2 115.3 688.3 118.3 692.5 121.3 696.7 124.2 700.8 127.2 705 130 C709.2 132.8 713.3 135.5 717.5 137.8 721.7 140.2 727.9 142.9 730 144 L730 152 L30 152 z" fill="url(#g-curve1)"/>
+          <rect x="30" y="75.7" width="148" height="76.3" rx="8" class="d-tail"/>
+          <path d="M30 145.3 C32.1 144.6 38.3 142.6 42.5 141.2 46.7 139.8 50.8 138.2 55 137 C59.2 135.8 63.3 134.7 67.5 133.9 71.7 133.1 75.8 132.7 80 132.3 C84.2 132 88.3 132 92.5 131.9 96.7 131.8 100.8 131.8 105 131.9 C109.2 132 113.3 132 117.5 132.3 121.7 132.6 125.8 133 130 133.8 C134.2 134.5 138.3 135.6 142.5 136.7 146.7 137.8 150.8 139.4 155 140.6 C159.2 141.8 163.3 143.1 167.5 144 171.7 144.8 175.8 145.4 180 145.6 C184.2 145.7 188.3 145.4 192.5 144.7 196.7 144.1 200.8 142.9 205 141.7 C209.2 140.6 213.3 139 217.5 137.8 221.7 136.5 225.8 135.2 230 134.3 C234.2 133.3 238.3 132.6 242.5 132.1 246.7 131.6 250.8 131.3 255 131 C259.2 130.8 263.3 130.6 267.5 130.4 271.7 130.1 275.8 129.8 280 129.5 C284.2 129.2 288.3 128.8 292.5 128.5 296.7 128.2 300.8 128 305 127.7 C309.2 127.5 313.3 127.4 317.5 127.2 321.7 127.1 325.8 127 330 126.8 C334.2 126.7 338.3 126.6 342.5 126.4 346.7 126.2 350.8 126 355 125.6 C359.2 125.2 363.3 124.7 367.5 123.9 371.7 123.2 375.8 122.3 380 121.2 C384.2 120.1 388.3 118.7 392.5 117.3 396.7 115.8 400.8 114.1 405 112.4 C409.2 110.7 413.3 108.7 417.5 106.8 421.7 105 425.8 102.9 430 101.2 C434.2 99.5 438.3 97.8 442.5 96.6 446.7 95.4 450.8 94.5 455 93.8 C459.2 93.2 463.3 93 467.5 92.7 471.7 92.3 475.8 92.4 480 91.7 C484.2 91.1 488.3 90.3 492.5 88.8 496.7 87.3 500.8 85.2 505 82.8 C509.2 80.3 513.3 77.1 517.5 74 521.7 70.9 525.8 67.3 530 64.2 C534.2 61.2 538.3 58.1 542.5 55.6 546.7 53.2 550.8 51 555 49.5 C559.2 47.9 563.3 46.9 567.5 46.3 571.7 45.7 575.8 45.6 580 46 C584.2 46.4 588.3 47.2 592.5 48.5 596.7 49.8 600.8 51.6 605 53.9 C609.2 56.1 613.3 59 617.5 62 621.7 65 625.8 68.6 630 72.1 C634.2 75.6 638.3 79.4 642.5 83 646.7 86.5 650.8 90.1 655 93.4 C659.2 96.8 663.3 100 667.5 103.1 671.7 106.3 675.8 109.2 680 112.3 C684.2 115.3 688.3 118.3 692.5 121.3 696.7 124.2 700.8 127.2 705 130 C709.2 132.8 713.3 135.5 717.5 137.8 721.7 140.2 727.9 142.9 730 144" class="d-curve"/>
+          <g class="d-human d-node">
+            <circle cx="70" cy="141" r="6"/>
+            <circle cx="128" cy="141" r="6"/>
+            <circle cx="236" cy="141" r="6"/>
+            <circle cx="292" cy="141" r="6"/>
+            <circle cx="340" cy="141" r="6"/>
+            <circle cx="388" cy="141" r="6"/>
+            <circle cx="420" cy="141" r="6"/>
+            <circle cx="452" cy="141" r="6"/>
+            <circle cx="480" cy="141" r="6"/>
+            <circle cx="506" cy="141" r="6"/>
+            <circle cx="530" cy="141" r="6"/>
+            <circle cx="552" cy="141" r="6"/>
+            <circle cx="574" cy="141" r="6"/>
+            <circle cx="596" cy="141" r="6"/>
+            <circle cx="618" cy="141" r="6"/>
+            <circle cx="640" cy="141" r="6"/>
+            <circle cx="662" cy="141" r="6"/>
+            <circle cx="690" cy="141" r="6"/>
+            <circle cx="452" cy="124" r="6"/>
+            <circle cx="530" cy="124" r="6"/>
+            <circle cx="574" cy="124" r="6"/>
+            <circle cx="618" cy="124" r="6"/>
+            <circle cx="596" cy="107" r="6"/>
+            <circle cx="552" cy="107" r="6"/>
           </g>
-          <line x1="30" y1="118" x2="730" y2="118" class="d-line"/>
-          <rect x="175" y="54" width="6" height="74" rx="3" class="d-ink"/>
-          <text x="178" y="150" text-anchor="middle" class="d-ink t-small">your text</text>
-          <text x="30" y="150" class="d-soft t-small">less human</text>
-          <text x="730" y="150" text-anchor="end" class="d-soft t-small">more human</text>
-        </svg><svg class="narrow" viewBox="0 0 360 140" role="img" aria-labelledby="d-cal-n"><title id="d-cal-n">Human calibration texts of about the same length lie along an axis from less human to more human; your text sits near the less human end, with only two calibration texts beyond it.</title><text x="20" y="20" class="t-human t-head">human calibration texts, about this length</text><rect x="20" y="40" width="66" height="64" rx="10" class="d-soft" opacity="0.12"/><g class="d-human"><circle cx="38.3" cy="96" r="4.2"/><circle cx="64.8" cy="96" r="4.2"/><circle cx="114.2" cy="96" r="4.2"/><circle cx="139.8" cy="96" r="4.2"/><circle cx="161.7" cy="96" r="4.2"/><circle cx="183.7" cy="96" r="4.2"/><circle cx="198.3" cy="96" r="4.2"/><circle cx="212.9" cy="96" r="4.2"/><circle cx="225.7" cy="96" r="4.2"/><circle cx="237.6" cy="96" r="4.2"/><circle cx="248.6" cy="96" r="4.2"/><circle cx="258.6" cy="96" r="4.2"/><circle cx="268.7" cy="96" r="4.2"/><circle cx="278.7" cy="96" r="4.2"/><circle cx="288.8" cy="96" r="4.2"/><circle cx="298.9" cy="96" r="4.2"/><circle cx="308.9" cy="96" r="4.2"/><circle cx="321.7" cy="96" r="4.2"/><circle cx="212.9" cy="86" r="4.2"/><circle cx="248.6" cy="86" r="4.2"/><circle cx="268.7" cy="86" r="4.2"/><circle cx="288.8" cy="86" r="4.2"/><circle cx="278.7" cy="76" r="4.2"/><circle cx="258.6" cy="76" r="4.2"/></g><line x1="20" y1="104" x2="340" y2="104" class="d-line"/><rect x="83.5" y="46" width="5" height="66" rx="2.5" class="d-ink"/><text x="96" y="58" class="d-ink t-small">your text</text><text x="20" y="130" class="d-soft t-small">less human</text><text x="340" y="130" text-anchor="end" class="d-soft t-small">more human</text></svg></div>
+          <circle cx="70" cy="141" r="9" class="d-count"/>
+          <circle cx="128" cy="141" r="9" class="d-count"/>
+          <path d="M30 152 H730" class="d-line" marker-end="url(#ar1)" marker-start="url(#ar0)"/>
+          <rect x="175" y="60.8" width="6" height="101.2" rx="3" class="d-mark"/>
+          <text x="178" y="183" text-anchor="middle" class="d-ink t-small">your text</text>
+          <text x="30" y="183" class="d-soft t-small">less human</text>
+          <text x="730" y="183" text-anchor="end" class="d-soft t-small">more human</text>
+        </svg>
+        <svg class="narrow" viewBox="0 0 360 186" role="img" aria-labelledby="d-cal-n">
+          <title id="d-cal-n">Human calibration texts of about the same length lie along an axis from less human to more human; your text sits near the less human end, with only two calibration texts beyond it.</title>
+          <text x="16" y="20" class="t-human t-head">human calibration texts, about this length</text>
+          <path d="M16 141.6 C17 141.2 19.9 139.7 21.9 138.7 23.8 137.6 25.8 136.4 27.7 135.3 C29.7 134.2 31.6 133.1 33.6 132.2 35.5 131.3 37.5 130.6 39.4 130 C41.4 129.5 43.3 129.1 45.3 128.9 47.2 128.6 49.2 128.5 51.1 128.5 C53.1 128.5 55 128.5 57 128.8 59 129 60.9 129.3 62.9 129.8 C64.8 130.3 66.8 130.9 68.7 131.7 70.7 132.5 72.6 133.5 74.6 134.5 C76.5 135.4 78.5 136.4 80.4 137.2 82.4 138 84.3 138.7 86.3 139 C88.2 139.3 90.2 139.3 92.1 139 94.1 138.8 96 138.1 98 137.4 C100 136.6 101.9 135.6 103.9 134.6 105.8 133.7 107.8 132.6 109.7 131.7 C111.7 130.9 113.6 130.1 115.6 129.4 117.5 128.8 119.5 128.4 121.4 128 C123.4 127.6 125.3 127.4 127.3 127.1 129.2 126.8 131.2 126.6 133.1 126.3 C135.1 126 137 125.8 139 125.5 141 125.3 142.9 125 144.9 124.8 C146.8 124.6 148.8 124.5 150.7 124.3 152.7 124.1 154.6 124 156.6 123.8 C158.5 123.7 160.5 123.5 162.4 123.3 164.4 123.1 166.3 122.8 168.3 122.4 C170.2 122 172.2 121.5 174.1 120.8 176.1 120.1 178 119.3 180 118.3 C182 117.3 183.9 116.2 185.9 114.9 187.8 113.6 189.8 112.1 191.7 110.6 C193.7 109.1 195.6 107.5 197.6 105.9 199.5 104.4 201.5 102.7 203.4 101.4 C205.4 100 207.3 98.7 209.3 97.7 211.2 96.6 213.2 95.9 215.1 95.2 C217.1 94.5 219 94.2 221 93.6 223 92.9 224.9 92.5 226.9 91.6 C228.8 90.7 230.8 89.6 232.7 88 234.7 86.4 236.6 84.4 238.6 82.2 C240.5 80 242.5 77.3 244.4 74.8 246.4 72.3 248.3 69.4 250.3 67 C252.2 64.6 254.2 62.3 256.1 60.4 258.1 58.6 260 57 262 55.9 C264 54.9 265.9 54.2 267.9 54 269.8 53.8 271.8 54 273.7 54.7 C275.7 55.4 277.6 56.5 279.6 58 281.5 59.5 283.5 61.5 285.4 63.8 C287.4 66 289.3 68.7 291.3 71.5 293.2 74.3 295.2 77.5 297.1 80.6 C299.1 83.6 301 86.8 303 89.9 305 92.9 306.9 96 308.9 98.9 C310.8 101.8 312.8 104.7 314.7 107.5 316.7 110.3 318.6 113 320.6 115.7 C322.5 118.3 324.5 121 326.4 123.5 328.4 126 330.3 128.4 332.3 130.6 C334.2 132.7 336.2 134.7 338.1 136.4 340.1 138.1 343 140 344 140.7 L344 146 L16 146 z" fill="url(#g-curve1)"/>
+          <rect x="16" y="79.8" width="71" height="66.2" rx="8" class="d-tail"/>
+          <path d="M16 141.6 C17 141.2 19.9 139.7 21.9 138.7 23.8 137.6 25.8 136.4 27.7 135.3 C29.7 134.2 31.6 133.1 33.6 132.2 35.5 131.3 37.5 130.6 39.4 130 C41.4 129.5 43.3 129.1 45.3 128.9 47.2 128.6 49.2 128.5 51.1 128.5 C53.1 128.5 55 128.5 57 128.8 59 129 60.9 129.3 62.9 129.8 C64.8 130.3 66.8 130.9 68.7 131.7 70.7 132.5 72.6 133.5 74.6 134.5 C76.5 135.4 78.5 136.4 80.4 137.2 82.4 138 84.3 138.7 86.3 139 C88.2 139.3 90.2 139.3 92.1 139 94.1 138.8 96 138.1 98 137.4 C100 136.6 101.9 135.6 103.9 134.6 105.8 133.7 107.8 132.6 109.7 131.7 C111.7 130.9 113.6 130.1 115.6 129.4 117.5 128.8 119.5 128.4 121.4 128 C123.4 127.6 125.3 127.4 127.3 127.1 129.2 126.8 131.2 126.6 133.1 126.3 C135.1 126 137 125.8 139 125.5 141 125.3 142.9 125 144.9 124.8 C146.8 124.6 148.8 124.5 150.7 124.3 152.7 124.1 154.6 124 156.6 123.8 C158.5 123.7 160.5 123.5 162.4 123.3 164.4 123.1 166.3 122.8 168.3 122.4 C170.2 122 172.2 121.5 174.1 120.8 176.1 120.1 178 119.3 180 118.3 C182 117.3 183.9 116.2 185.9 114.9 187.8 113.6 189.8 112.1 191.7 110.6 C193.7 109.1 195.6 107.5 197.6 105.9 199.5 104.4 201.5 102.7 203.4 101.4 C205.4 100 207.3 98.7 209.3 97.7 211.2 96.6 213.2 95.9 215.1 95.2 C217.1 94.5 219 94.2 221 93.6 223 92.9 224.9 92.5 226.9 91.6 C228.8 90.7 230.8 89.6 232.7 88 234.7 86.4 236.6 84.4 238.6 82.2 C240.5 80 242.5 77.3 244.4 74.8 246.4 72.3 248.3 69.4 250.3 67 C252.2 64.6 254.2 62.3 256.1 60.4 258.1 58.6 260 57 262 55.9 C264 54.9 265.9 54.2 267.9 54 269.8 53.8 271.8 54 273.7 54.7 C275.7 55.4 277.6 56.5 279.6 58 281.5 59.5 283.5 61.5 285.4 63.8 C287.4 66 289.3 68.7 291.3 71.5 293.2 74.3 295.2 77.5 297.1 80.6 C299.1 83.6 301 86.8 303 89.9 305 92.9 306.9 96 308.9 98.9 C310.8 101.8 312.8 104.7 314.7 107.5 316.7 110.3 318.6 113 320.6 115.7 C322.5 118.3 324.5 121 326.4 123.5 328.4 126 330.3 128.4 332.3 130.6 C334.2 132.7 336.2 134.7 338.1 136.4 340.1 138.1 343 140 344 140.7" class="d-curve"/>
+          <g class="d-human d-node">
+            <circle cx="38.3" cy="136.8" r="4.2"/>
+            <circle cx="64.8" cy="136.8" r="4.2"/>
+            <circle cx="114.2" cy="136.8" r="4.2"/>
+            <circle cx="139.8" cy="136.8" r="4.2"/>
+            <circle cx="161.7" cy="136.8" r="4.2"/>
+            <circle cx="183.7" cy="136.8" r="4.2"/>
+            <circle cx="198.3" cy="136.8" r="4.2"/>
+            <circle cx="212.9" cy="136.8" r="4.2"/>
+            <circle cx="225.7" cy="136.8" r="4.2"/>
+            <circle cx="237.6" cy="136.8" r="4.2"/>
+            <circle cx="248.6" cy="136.8" r="4.2"/>
+            <circle cx="258.6" cy="136.8" r="4.2"/>
+            <circle cx="268.7" cy="136.8" r="4.2"/>
+            <circle cx="278.7" cy="136.8" r="4.2"/>
+            <circle cx="288.8" cy="136.8" r="4.2"/>
+            <circle cx="298.9" cy="136.8" r="4.2"/>
+            <circle cx="308.9" cy="136.8" r="4.2"/>
+            <circle cx="321.7" cy="136.8" r="4.2"/>
+            <circle cx="212.9" cy="125.8" r="4.2"/>
+            <circle cx="248.6" cy="125.8" r="4.2"/>
+            <circle cx="268.7" cy="125.8" r="4.2"/>
+            <circle cx="288.8" cy="125.8" r="4.2"/>
+            <circle cx="278.7" cy="114.8" r="4.2"/>
+            <circle cx="258.6" cy="114.8" r="4.2"/>
+          </g>
+          <circle cx="38.3" cy="136.8" r="7.2" class="d-count"/>
+          <circle cx="64.8" cy="136.8" r="7.2" class="d-count"/>
+          <path d="M16 146 H344" class="d-line" marker-end="url(#ar1)" marker-start="url(#ar0)"/>
+          <rect x="84" y="66.9" width="6" height="89.1" rx="3" class="d-mark"/>
+          <text x="99" y="79" class="d-ink t-small">your text</text>
+          <text x="16" y="176" class="d-soft t-small">less human</text>
+          <text x="344" y="176" text-anchor="end" class="d-soft t-small">more human</text>
+        </svg></div>
         <figcaption>Counting for the human origin. Here 2 of the 24 human calibration texts read at most as human as yours, so the human p-value is (1 + 2) / (24 + 1) = 12%, and human is not ruled out at the 10% level. A real group holds many more texts.</figcaption>
       </figure>
     </div>
@@ -239,30 +747,72 @@
     </div>
     <div class="wrap">
       <figure class="diagram">
-        <div class="frame"><svg class="wide" viewBox="0 0 760 210" role="img" aria-labelledby="d-long">
+        <div class="frame"><svg class="wide" viewBox="0 0 760 252" role="img" aria-labelledby="d-long">
           <title id="d-long">A long document is cut into four equal chunks. Inside a chunk, windows 512 tokens wide start every 128 tokens, and each 128-token cell is colored by the windows over it.</title>
-          <text x="10" y="24" class="d-soft t-small">document</text>
-          <rect x="10" y="34" width="180" height="32" rx="10" class="d-strong"/><text x="100" y="55" text-anchor="middle" class="d-ink t-small">chunk 1</text>
-          <rect x="196" y="34" width="180" height="32" rx="10" class="d-box"/><text x="286" y="55" text-anchor="middle" class="d-ink t-small">chunk 2</text>
-          <rect x="382" y="34" width="180" height="32" rx="10" class="d-box"/><text x="472" y="55" text-anchor="middle" class="d-ink t-small">chunk 3</text>
-          <rect x="568" y="34" width="180" height="32" rx="10" class="d-box"/><text x="658" y="55" text-anchor="middle" class="d-ink t-small">chunk 4</text>
-          <text x="10" y="94" class="d-soft t-small">windows in chunk 1</text>
-          <g class="d-soft" opacity="0.5">
-            <rect x="10" y="104" width="368" height="10" rx="5"/>
-            <rect x="102" y="118" width="368" height="10" rx="5"/>
-            <rect x="194" y="132" width="368" height="10" rx="5"/>
-            <rect x="286" y="146" width="368" height="10" rx="5"/>
-            <rect x="378" y="160" width="368" height="10" rx="5"/>
+          <text x="10" y="22" class="d-soft t-small">document</text>
+          <path d="M10 60 L10 94 H750 L190.5 60 z" class="d-zoom"/>
+          <rect x="10" y="34" width="180.5" height="34" rx="8" class="d-pick"/>
+          <text x="100.2" y="55.6" text-anchor="middle" class="d-ink t-small">chunk 1</text>
+          <rect x="196.5" y="34" width="180.5" height="34" rx="8" class="d-slab"/>
+          <text x="286.8" y="55.6" text-anchor="middle" class="d-ink t-small">chunk 2</text>
+          <rect x="383" y="34" width="180.5" height="34" rx="8" class="d-slab"/>
+          <text x="473.2" y="55.6" text-anchor="middle" class="d-ink t-small">chunk 3</text>
+          <rect x="569.5" y="34" width="180.5" height="34" rx="8" class="d-slab"/>
+          <text x="659.8" y="55.6" text-anchor="middle" class="d-ink t-small">chunk 4</text>
+          <rect x="10" y="94" width="740" height="156" rx="10" class="d-sheet"/>
+          <path d="M20 124 V213 M110 124 V213 M200 124 V213 M290 124 V213 M380 124 V213 M470 124 V213 M560 124 V213 M650 124 V213 M740 124 V213" class="d-grid"/>
+          <text x="20" y="115" class="d-soft t-small">windows in chunk 1</text>
+          <g>
+            <rect x="22" y="128" width="356" height="10" rx="5" class="d-window"/>
+            <rect x="112" y="144" width="356" height="10" rx="5" class="d-window"/>
+            <rect x="202" y="160" width="356" height="10" rx="5" class="d-window"/>
+            <rect x="292" y="176" width="356" height="10" rx="5" class="d-window"/>
+            <rect x="382" y="192" width="356" height="10" rx="5" class="d-window"/>
           </g>
-          <rect x="10" y="182" width="88" height="20" rx="6" class="d-human"/>
-          <rect x="102" y="182" width="88" height="20" rx="6" class="d-human"/>
-          <rect x="194" y="182" width="88" height="20" rx="6" class="d-human"/>
-          <rect x="286" y="182" width="88" height="20" rx="6" class="d-mixed"/>
-          <rect x="378" y="182" width="88" height="20" rx="6" class="d-ai"/>
-          <rect x="470" y="182" width="88" height="20" rx="6" class="d-ai"/>
-          <rect x="562" y="182" width="88" height="20" rx="6" class="d-ai"/>
-          <rect x="654" y="182" width="92" height="20" rx="6" class="d-ai"/>
-        </svg><svg class="narrow" viewBox="0 0 360 196" role="img" aria-labelledby="d-long-n"><title id="d-long-n">A long document is cut into four equal chunks. Inside a chunk, windows 512 tokens wide start every 128 tokens, and each 128-token cell is colored by the windows over it.</title><text x="10" y="16" class="d-soft t-small">document</text><rect x="10" y="24" width="80" height="30" rx="10" class="d-strong"/><text x="50" y="44" text-anchor="middle" class="d-ink t-small">chunk 1</text><rect x="96" y="24" width="80" height="30" rx="10" class="d-box"/><text x="136" y="44" text-anchor="middle" class="d-ink t-small">chunk 2</text><rect x="182" y="24" width="80" height="30" rx="10" class="d-box"/><text x="222" y="44" text-anchor="middle" class="d-ink t-small">chunk 3</text><rect x="268" y="24" width="80" height="30" rx="10" class="d-box"/><text x="308" y="44" text-anchor="middle" class="d-ink t-small">chunk 4</text><text x="10" y="82" class="d-soft t-small">windows in chunk 1</text><g class="d-soft" opacity="0.5"><rect x="10" y="92" width="168" height="8" rx="4"/><rect x="52" y="104" width="168" height="8" rx="4"/><rect x="94" y="116" width="168" height="8" rx="4"/><rect x="136" y="128" width="168" height="8" rx="4"/><rect x="178" y="140" width="168" height="8" rx="4"/></g><rect x="10" y="164" width="38" height="20" rx="6" class="d-human"/><rect x="52" y="164" width="38" height="20" rx="6" class="d-human"/><rect x="94" y="164" width="38" height="20" rx="6" class="d-human"/><rect x="136" y="164" width="38" height="20" rx="6" class="d-mixed"/><rect x="178" y="164" width="38" height="20" rx="6" class="d-ai"/><rect x="220" y="164" width="38" height="20" rx="6" class="d-ai"/><rect x="262" y="164" width="38" height="20" rx="6" class="d-ai"/><rect x="304" y="164" width="38" height="20" rx="6" class="d-ai"/></svg></div>
+          <g>
+            <rect x="22" y="216" width="86" height="24" rx="5" class="d-human"/>
+            <rect x="112" y="216" width="86" height="24" rx="5" class="d-human"/>
+            <rect x="202" y="216" width="86" height="24" rx="5" class="d-human"/>
+            <rect x="292" y="216" width="86" height="24" rx="5" class="d-mixed"/>
+            <rect x="382" y="216" width="86" height="24" rx="5" class="d-ai"/>
+            <rect x="472" y="216" width="86" height="24" rx="5" class="d-ai"/>
+            <rect x="562" y="216" width="86" height="24" rx="5" class="d-ai"/>
+            <rect x="652" y="216" width="86" height="24" rx="5" class="d-ai"/>
+          </g>
+        </svg>
+        <svg class="narrow" viewBox="0 0 360 228" role="img" aria-labelledby="d-long-n">
+          <title id="d-long-n">A long document is cut into four equal chunks. Inside a chunk, windows 512 tokens wide start every 128 tokens, and each 128-token cell is colored by the windows over it.</title>
+          <text x="8" y="18" class="d-soft t-small">document</text>
+          <path d="M8 52 L8 84 H352 L89.5 52 z" class="d-zoom"/>
+          <rect x="8" y="28" width="81.5" height="32" rx="8" class="d-pick"/>
+          <text x="48.8" y="48.6" text-anchor="middle" class="d-ink t-small">chunk 1</text>
+          <rect x="95.5" y="28" width="81.5" height="32" rx="8" class="d-slab"/>
+          <text x="136.2" y="48.6" text-anchor="middle" class="d-ink t-small">chunk 2</text>
+          <rect x="183" y="28" width="81.5" height="32" rx="8" class="d-slab"/>
+          <text x="223.8" y="48.6" text-anchor="middle" class="d-ink t-small">chunk 3</text>
+          <rect x="270.5" y="28" width="81.5" height="32" rx="8" class="d-slab"/>
+          <text x="311.2" y="48.6" text-anchor="middle" class="d-ink t-small">chunk 4</text>
+          <rect x="8" y="84" width="344" height="139" rx="10" class="d-sheet"/>
+          <path d="M18 114 V188 M58.5 114 V188 M99 114 V188 M139.5 114 V188 M180 114 V188 M220.5 114 V188 M261 114 V188 M301.5 114 V188 M342 114 V188" class="d-grid"/>
+          <text x="18" y="105" class="d-soft t-small">windows in chunk 1</text>
+          <g>
+            <rect x="20" y="118" width="158" height="8" rx="4" class="d-window"/>
+            <rect x="60.5" y="131" width="158" height="8" rx="4" class="d-window"/>
+            <rect x="101" y="144" width="158" height="8" rx="4" class="d-window"/>
+            <rect x="141.5" y="157" width="158" height="8" rx="4" class="d-window"/>
+            <rect x="182" y="170" width="158" height="8" rx="4" class="d-window"/>
+          </g>
+          <g>
+            <rect x="20" y="191" width="36.5" height="22" rx="5" class="d-human"/>
+            <rect x="60.5" y="191" width="36.5" height="22" rx="5" class="d-human"/>
+            <rect x="101" y="191" width="36.5" height="22" rx="5" class="d-human"/>
+            <rect x="141.5" y="191" width="36.5" height="22" rx="5" class="d-mixed"/>
+            <rect x="182" y="191" width="36.5" height="22" rx="5" class="d-ai"/>
+            <rect x="222.5" y="191" width="36.5" height="22" rx="5" class="d-ai"/>
+            <rect x="263" y="191" width="36.5" height="22" rx="5" class="d-ai"/>
+            <rect x="303.5" y="191" width="36.5" height="22" rx="5" class="d-ai"/>
+          </g>
+        </svg></div>
         <figcaption>Chunks decide the verdict; windows and cells draw the map. Here the first three cells lean human, the fourth mixed, and the rest AI.</figcaption>
       </figure>
     </div>
@@ -331,6 +881,7 @@
           <li data-hide="links.model_on_hugging_face" class="later">Model on Hugging Face: coming soon</li>
           <li><a href="https://github.com/lhallee/litmus/blob/main/docs/DEVELOPING.md">Developer guide</a></li>
           <li><a href="https://paypal.me/lnblog">Support Litmus</a></li>
+          <li><a href="https://lhallee.github.io/">Logan Hallee</a></li>
         </ul>
       </nav>
     </div>
